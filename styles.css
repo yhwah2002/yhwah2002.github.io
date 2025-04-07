@@ -1,0 +1,251 @@
+/* styles.css */
+
+/* 1. 全局樣式與漸層背景 */
+body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif;
+    background: linear-gradient(to right, #74ebd5, #9face6);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  nav, footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1rem;
+  }
+  
+  .register-form {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    max-width: 800px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  input[type="date"] {
+    font-family: "Times New Roman", Times, serif;
+  }
+  
+  h2 {
+    text-align: center;
+  }
+  
+  fieldset {
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+  
+  legend {
+    padding: 0 0.5rem;
+    font-weight: bold;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 45%;
+    min-width: 250px;
+  }
+  
+  input, textarea {
+    padding: 0.5rem;
+    border-radius: 0.4rem;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  
+  input:focus, textarea:focus {
+    border-color: #4b9fea;
+    box-shadow: 0 0 4px rgba(75, 159, 234, 0.6);
+    outline: none;
+  }
+  
+  .radio-group, .checkbox-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+  }
+  
+  button {
+    background-color: #4b9fea;
+    color: white;
+    padding: 0.8rem 1.2rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #2f7cd4;
+  }
+  
+  /* 密碼強度指示器樣式 */
+  .strength-indicator {
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+    font-weight: bold;
+    color: #555;
+  }
+  
+  .strength-indicator.弱 {
+    color: red;
+  }
+  
+  .strength-indicator.中等 {
+    color: orange;
+  }
+  
+  .strength-indicator.強 {
+    color: green;
+  }
+  
+  /* 響應式設計 */
+  @media (max-width: 768px) {
+    fieldset {
+      flex-direction: column;
+    }
+  
+    .form-group {
+      flex: 1 1 100%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .register-form {
+      padding: 1rem;
+    }
+  }
+
+   /* 嘗試改響應式設計 */
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .form-group {
+    flex: 1 1 45%;
+    min-width: 250px;
+  }
+
+  @media (max-width: 768px) {
+    fieldset {
+      flex-direction: column;
+    }
+  
+    .form-group {
+      flex: 1 1 100%;
+    }
+  }
+  
+  .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .checkbox-group label {
+    flex: 1 1 calc(50% - 1rem); /* 兩個一排，減去間距 */
+    min-width: 150px;           /* 確保在手機上不會太擠 */
+  }
+
+
+/* 錯誤訊息區塊 */
+.error-message {
+    display: none;
+    color: white;
+    background-color: red;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 錯誤欄位紅色邊框 */
+.error-border {
+    border: 2px solid red !important;
+}
+
+/* 禁用按鈕 */
+button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+.success-message {
+    display: none;
+    color: white;
+    background-color: #4CAF50; /* 綠色 */
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  /* 模態框背景 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* 半透明黑底 */
+    backdrop-filter: blur(5px); /* 霧化效果 */
+    display: none; /* 預設隱藏 */
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  
+  /* 模態框內容 */
+  .modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 80%;
+  }
+  
+  #success-modal button {
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: #4b9fea;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  
+  #success-modal button:hover {
+    background-color: #2f7cd4;
+  }
+  
+  

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>註冊頁面</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <nav>
+    <h1>我的網站</h1>
+  </nav>
+
+  <main>
+    <form id="register-form" class="register-form">
+      <h2>建立帳號</h2>
+
+      <!-- 錯誤訊息 -->
+      <div id="error-message" class="error-message"></div>
+
+      <!-- 成功訊息 -->
+      <div id="success-message" class="success-message"></div>
+
+      <fieldset>
+        <legend>基本資料</legend>
+
+        <div class="form-group">
+          <label for="username">使用者名稱 *</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">電子郵件 *</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">密碼 *</label>
+          <input type="password" id="password" name="password" required>
+          <div class="strength-indicator" id="strength-indicator"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">確認密碼 *</label>
+          <input type="password" id="confirm-password" name="confirm-password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="birthday">生日</label>
+          <input type="date" id="birthday" name="birthday">
+        </div>
+
+        <div class="form-group">
+          <label>性別</label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="male"> 男性</label>
+            <label><input type="radio" name="gender" value="female"> 女性</label>
+            <label><input type="radio" name="gender" value="other"> 其他</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>興趣</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="interests" value="coding"> 程式設計</label>
+            <label><input type="checkbox" name="interests" value="web"> 網頁設計</label>
+            <label><input type="checkbox" name="interests" value="ai"> 人工智慧</label>
+            <label><input type="checkbox" name="interests" value="data"> 資料科學</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bio">自我介紹</label>
+          <textarea id="bio" name="bio" rows="4"></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit" disabled>註冊</button>
+    </form>
+  </main>
+
+     
+=<!-- 成功提示模態框 -->
+<div id="success-modal" class="modal-overlay">
+    <div class="modal-content">
+      <h2>✅ 註冊成功！</h2>
+      <p>歡迎加入我們的網站。</p>
+      <button id="close-success-btn">關閉</button>
+    </div>
+  </div>
+  
+
+  <footer>
+    <p>&copy; 2025 我的網站</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
