@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Peach Aviation App Redesign — Elly Wah's first UI/UX project, featuring user research, booking flow redesign, interface comparisons and usability testing.">
+  <title>Peach Aviation App Redesign | Elly Wah's Portfolio</title>
+  <link rel="stylesheet" href="./peach-aviation.css">
+  <script src="./peach-aviation.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/site.css">
+  <script>document.documentElement.classList.add('gh-js');setTimeout(function(){if(!window.__ghReady)document.documentElement.classList.remove('gh-js')},2500);</script>
+  <script src="../../shared/site.js" defer></script>
+</head>
+<body class="gh-case">
+<a class="skip-link" href="#main" data-gh-en="Skip to content" data-gh-zh="跳到主要內容">Skip to content</a>
+<header class="gh-header">
+    <div class="gh-bar">
+      <a class="gh-logo" href="../../index.html#about" data-gh-en="Elly Wah’s Portfolio" data-gh-zh="華蘊涵的作品集">Elly Wah’s Portfolio</a>
+      <button class="gh-menu" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="gh-nav">☰</button>
+      <nav class="gh-nav" id="gh-nav" aria-label="Main navigation">
+        <a href="../../index.html#about" data-gh-en="About Me" data-gh-zh="關於我">About Me</a>
+        <a href="../../index.html#experience" data-gh-en="Experience" data-gh-zh="工作經歷">Experience</a>
+        <a href="../../index.html#projects" aria-current="page" data-gh-en="Side Projects" data-gh-zh="個人專案">Side Projects</a>
+        <a href="../../index.html#contact" data-gh-en="Contact" data-gh-zh="聯絡我">Contact</a>
+      </nav>
+      <div class="gh-lang" role="group" aria-label="Language">
+        <button type="button" data-language="en" aria-pressed="true">ENG</button>
+        <button type="button" data-language="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+<main id="main" class="page">
+  <div class="breadcrumb"><a class="gh-back" href="../../index.html#projects"><span data-gh-en="← Back to Side Projects" data-gh-zh="← 返回個人專案">← Back to Side Projects</span></a></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow" data-en="CASE STUDY / FIRST UI/UX PROJECT" data-zh="案例研究／我的第一個 UI/UX 專案">CASE STUDY / FIRST UI/UX PROJECT</p>
+      <h1 id="hero-title">Peach Aviation <span data-gh-en="App Redesign" data-gh-zh="App 改版">App Redesign</span></h1>
+      <p class="hero-sub" data-en="Making flight booking simpler, clearer, and more intuitive — from search to payment." data-zh="從航班搜尋到付款，重新設計更簡單、清晰、直觀的訂票體驗。">Making flight booking simpler, clearer, and more intuitive — from search to payment.</p>
+      <div class="meta-grid">
+        <div><span class="meta-label" data-gh-en="ROLE" data-gh-zh="角色">ROLE</span><strong data-en="UI/UX Design · Research" data-zh="UI/UX 設計 · 使用者研究">UI/UX Design · Research</strong></div>
+        <div><span class="meta-label" data-gh-en="YEAR" data-gh-zh="年份">YEAR</span><strong>2024</strong></div>
+        <div><span class="meta-label" data-gh-en="FOCUS" data-gh-zh="重點">FOCUS</span><strong data-en="Booking UX · Information Architecture" data-zh="訂票體驗 · 資訊架構">Booking UX · Information Architecture</strong></div>
+      </div>
+      <div class="tag-list"><span data-gh-en="App Redesign" data-gh-zh="App 改版">App Redesign</span><span data-gh-en="UX Research" data-gh-zh="UX 研究">UX Research</span><span data-gh-en="Usability Testing" data-gh-zh="易用性測試">Usability Testing</span></div>
+      <p class="team-note"><span class="team-badge" data-en="TEAM PROJECT" data-zh="團隊專案">TEAM PROJECT</span><span data-en="My first UX project, completed with two teammates in a 2024 course. After the course I refined it on my own; the screens and prototype on this page are my refined version." data-zh="這是我的第一個 UX 專案，2024 年與兩位組員在課堂上完成。課程結束後我自己再精修，本頁的畫面與原型都是精修後的版本。">My first UX project, completed with two teammates in a 2024 course. After the course I refined it on my own; the screens and prototype on this page are my refined version.</span></p>
+    </div>
+    <div class="hero-poster">
+      <div class="hero-poster-copy">
+        <span class="poster-kicker">PEACH AVIATION</span>
+        <h2 data-en="Less friction. More journeys." data-zh="少一點阻礙，多一點旅程。">Less friction.<br>More journeys.</h2>
+        <p data-en="Reimagining the booking experience." data-zh="重新想像訂票體驗。">Reimagining the booking experience.</p>
+      </div>
+      <div class="hero-phone-frame"><img src="./images/refined-search.webp" alt="Refined Peach Aviation flight search screen from the interactive prototype" width="780" height="1688"></div>
+      <div class="poster-orbit" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="case-section" id="overview">
+    <div class="section-heading"><h2 data-en="Project Overview" data-zh="專案概覽">Project Overview</h2></div>
+    <div class="two-col overview-grid">
+      <div class="body-copy">
+        <h3 data-en="My First Step into User-Centered Design" data-zh="我的第一步：以使用者為中心的設計">My First Step into User-Centered Design</h3>
+        <p data-en="Peach Aviation App Redesign is my first UI/UX project. I chose a low-cost airline app because affordable fares can be attractive to travelers, yet an unnecessarily complicated booking experience can make the journey harder before it even begins." data-zh="樂桃航空 App 改版是我的第一個 UI/UX 專案。我選擇廉價航空 App，是因為票價優勢對旅客具有吸引力，但過於複雜的訂票體驗，可能在旅程開始前就造成負擔。">Peach Aviation App Redesign is my first UI/UX project. I chose a low-cost airline app because affordable fares can be attractive to travelers, yet an unnecessarily complicated booking experience can make the journey harder before it even begins.</p>
+        <p data-en="Using app-review analysis, an 11-response questionnaire, a booking-flow audit, and screen-level comparisons, I redesigned key moments across search, flight selection, passenger details, seats, baggage, order review, and payment." data-zh="我透過 App 評論分析、11 份問卷、訂票流程盤點與逐頁介面檢視，重新設計搜尋航班、選班次、填寫旅客資料、座位與行李、訂單確認和付款等流程。">Using app-review analysis, an 11-response questionnaire, a booking-flow audit, and screen-level comparisons, I redesigned key moments across search, flight selection, passenger details, seats, baggage, order review, and payment.</p>
+        <p class="key-sentence" data-en="The goal: make the booking journey easier to understand and complete, without losing the essential information travelers need." data-zh="核心目標：讓訂票流程更容易理解及完成，同時保留旅客真正需要的資訊。">The goal: make the booking journey easier to understand and complete, without losing the essential information travelers need.</p>
+      </div>
+      <div class="mini-features">
+        <article class="mini-feature"><span class="icon-disc">◎</span><h4 data-en="Research-Led" data-zh="研究導向">Research-Led</h4><p data-en="Used survey responses and app reviews to prioritize pain points." data-zh="以問卷與 App 評論找出改善優先順序。">Used survey responses and app reviews to prioritize pain points.</p></article>
+        <article class="mini-feature"><span class="icon-disc">↘</span><h4 data-en="Fewer Steps" data-zh="減少步驟">Fewer Steps</h4><p data-en="Restructured the proposed booking flow from 13 to 8 stages." data-zh="將提案中的訂票流程由 13 個階段整理成 8 個。">Restructured the proposed booking flow from 13 to 8 stages.</p></article>
+        <article class="mini-feature"><span class="icon-disc">☷</span><h4 data-en="Clearer Hierarchy" data-zh="清晰的資訊層級">Clearer Hierarchy</h4><p data-en="Moved prices, flight details, and totals into clearer view." data-zh="讓票價、航班資訊與總金額更加明顯。">Moved prices, flight details, and totals into clearer view.</p></article>
+        <article class="mini-feature"><span class="icon-disc">◈</span><h4 data-en="Consistent Patterns" data-zh="一致的介面規則">Consistent Patterns</h4><p data-en="Unified controls, type, and a purple-white-gray palette." data-zh="統一操作元件、字體與紫白灰色系。">Unified controls, type, and a purple-white-gray palette.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="case-section" id="problem">
+    <div class="section-heading"><h2 data-en="The Problem" data-zh="問題與挑戰">The Problem</h2></div>
+    <div class="two-col problem-grid">
+      <div class="body-copy">
+        <h3 data-en="Low Fares, High Booking Friction" data-zh="票價吸引人，但訂票過程仍有阻礙">Low Fares, High Booking Friction</h3>
+        <p data-en="The App Store snapshot included in my 2024 research showed a 2.4/5 rating based on 134 ratings. Reviews mentioned confusing actions, dense information, and lengthy booking steps. This historical snapshot is not a statement about the app's current rating." data-zh="我在 2024 年研究所使用的 App Store 截圖顯示 2.4／5 分、134 則評分。評論提及操作難懂、資訊擁擠及訂票步驟繁瑣。這是當時的歷史截圖，不代表目前評分。">The App Store snapshot included in my 2024 research showed a 2.4/5 rating based on 134 ratings. Reviews mentioned confusing actions, dense information, and lengthy booking steps. This historical snapshot is not a statement about the app's current rating.</p>
+        <p data-en="I then reviewed the booking journey screen by screen. Repeated controls, unclear outbound/return navigation, inconsistent styling, and fragmented seat or baggage selections all added friction." data-zh="接著我逐頁檢查訂票流程。重複按鈕、難以分辨去回程、風格不統一，以及被拆散的座位與行李選項，都讓操作變得更複雜。">I then reviewed the booking journey screen by screen. Repeated controls, unclear outbound/return navigation, inconsistent styling, and fragmented seat or baggage selections all added friction.</p>
+      </div>
+      <div class="mini-features problem-points">
+        <article class="mini-feature"><span class="icon-disc">☷</span><h4 data-en="Information Overload" data-zh="資訊過載">Information Overload</h4><p data-en="Repeated details and competing visual elements hide key decisions." data-zh="重複資訊與過多元素讓重要選擇不夠明顯。">Repeated details and competing visual elements hide key decisions.</p></article>
+        <article class="mini-feature"><span class="icon-disc">⇄</span><h4 data-en="Fragmented Journey" data-zh="流程片段化">Fragmented Journey</h4><p data-en="Outbound/return flights and add-ons require too much switching." data-zh="去回程與加購項目需要反覆切換。">Outbound/return flights and add-ons require too much switching.</p></article>
+        <article class="mini-feature"><span class="icon-disc">⊞</span><h4 data-en="Unclear Controls" data-zh="操作意義不明">Unclear Controls</h4><p data-en="Duplicate buttons and inconsistent labels add uncertainty." data-zh="重複按鈕和不一致的標示增加不確定感。">Duplicate buttons and inconsistent labels add uncertainty.</p></article>
+        <article class="mini-feature"><span class="icon-disc">$</span><h4 data-en="Missing Cost Clarity" data-zh="總金額不清楚">Missing Cost Clarity</h4><p data-en="The payment page did not clearly present the full total." data-zh="付款畫面未清楚呈現訂單總金額。">The payment page did not clearly present the full total.</p></article>
+      </div>
+    </div>
+    <div class="highlight-line"><span class="highlight-mark"></span><div><strong data-gh-en="THE CHALLENGE" data-gh-zh="挑戰">THE CHALLENGE</strong><p data-en="How might we reduce unnecessary booking steps and help travelers make confident decisions with a clearer, more consistent interface?" data-zh="我們如何減少不必要的訂票步驟，並透過更清晰、一致的介面，幫助旅客安心做出決定？">How might we reduce unnecessary booking steps and help travelers make confident decisions with a clearer, more consistent interface?</p></div></div>
+  </section>
+
+  <!-- USER RESEARCH -->
+  <section class="case-section" id="research">
+    <div class="section-heading"><h2 data-en="User Research & Insights" data-zh="使用者研究與洞察">User Research &amp; Insights</h2></div>
+    <p class="section-lead" data-en="I designed a questionnaire covering travel habits, airline choice, app use, satisfaction, and pain points. The course project collected 11 responses. These are exploratory findings, not a representative sample of all Peach Aviation customers." data-zh="我設計問卷，涵蓋旅遊習慣、選擇航空公司的原因、App 使用行為、滿意度與痛點。課堂專案共收集 11 份回覆；這些是探索性發現，不代表所有樂桃航空旅客。">I designed a questionnaire covering travel habits, airline choice, app use, satisfaction, and pain points. The course project collected 11 responses. These are exploratory findings, not a representative sample of all Peach Aviation customers.</p>
+
+    <h3 class="subsection-title" data-en="Research at a Glance" data-zh="研究概況">Research at a Glance</h3>
+    <div class="method-grid">
+      <article class="method-card"><div class="method-top"><span class="method-number">01</span><span class="icon-disc">▤</span></div><h4 data-en="App Review Audit" data-zh="App 評論分析">App Review Audit</h4><p data-en="Identified recurring confusion in navigation, visual hierarchy, and booking steps." data-zh="歸納導覽、資訊層級與訂票步驟的常見問題。">Identified recurring confusion in navigation, visual hierarchy, and booking steps.</p></article>
+      <article class="method-card"><div class="method-top"><span class="method-number">02</span><span class="icon-disc">▥</span></div><h4 data-en="11-Response Questionnaire" data-zh="11 份問卷">11-Response Questionnaire</h4><p data-en="Asked about pricing, preferred features, satisfaction, and sources of frustration." data-zh="調查價格考量、常用功能、滿意度及使用挫折。">Asked about pricing, preferred features, satisfaction, and sources of frustration.</p></article>
+      <article class="method-card"><div class="method-top"><span class="method-number">03</span><span class="icon-disc">◎</span></div><h4 data-en="Persona & Flow Audit" data-zh="Persona 與流程盤點">Persona &amp; Flow Audit</h4><p data-en="Translated findings into a representative traveler and a revised booking journey." data-zh="將研究整理成代表性旅客角色與重新規劃的訂票流程。">Translated findings into a representative traveler and a revised booking journey.</p></article>
+    </div>
+
+    <h3 class="subsection-title" data-en="What the Survey Revealed" data-zh="問卷告訴我們什麼">What the Survey Revealed</h3>
+    <div class="survey-grid">
+      <article class="survey-card">
+        <div class="survey-head"><span class="survey-icon">↗</span><div><h4 data-en="Why travelers chose Peach" data-zh="旅客為什麼選擇樂桃？">Why travelers chose Peach</h4><span data-gh-en="11 responses · Multiple selections allowed" data-gh-zh="共 11 份回覆 · 可複選">11 responses · Multiple selections allowed</span></div></div>
+        <div class="hbar"><div class="bar-label"><span data-en="Affordable fares" data-zh="價格便宜">Affordable fares</span><b>100%</b></div><div class="bar-track"><i style="--w:100%"></i></div></div>
+        <div class="hbar"><div class="bar-label"><span data-en="Routes met their needs" data-zh="航線符合需求">Routes met their needs</span><b>72.7%</b></div><div class="bar-track"><i style="--w:72.7%"></i></div></div>
+        <div class="hbar"><div class="bar-label"><span data-en="Suitable flight times" data-zh="航班時間合適">Suitable flight times</span><b>36.4%</b></div><div class="bar-track"><i style="--w:36.4%"></i></div></div>
+        <p class="card-footnote" data-en="Price was selected by all 11 respondents (course survey, p. 5)." data-zh="11 位受訪者全數勾選價格便宜（簡報第 5 頁）。">Price was selected by all 11 respondents (course survey, p. 5).</p>
+      </article>
+      <article class="survey-card">
+        <div class="survey-head"><span class="survey-icon">!</span><div><h4 data-en="Where users felt friction" data-zh="旅客在哪裡遇到阻礙？">Where users felt friction</h4><span data-gh-en="11 responses · Multiple selections allowed" data-gh-zh="共 11 份回覆 · 可複選">11 responses · Multiple selections allowed</span></div></div>
+        <div class="hbar"><div class="bar-label"><span data-en="Unintuitive interface" data-zh="介面設計不直觀">Unintuitive interface</span><b>63.6%</b></div><div class="bar-track"><i style="--w:63.6%"></i></div></div>
+        <div class="hbar"><div class="bar-label"><span data-en="Complex booking / reservation" data-zh="購票或預訂流程複雜">Complex booking / reservation</span><b>36.4%</b></div><div class="bar-track"><i style="--w:36.4%"></i></div></div>
+        <div class="hbar"><div class="bar-label"><span data-en="Complex refund / changes" data-zh="退票／改票流程複雜">Complex refund / changes</span><b>27.3%</b></div><div class="bar-track"><i style="--w:27.3%"></i></div></div>
+        <p class="card-footnote" data-en="7 of 11 respondents selected unintuitive interface design (course survey, p. 6)." data-zh="11 人中有 7 人選擇介面設計不直觀（簡報第 6 頁）。">7 of 11 respondents selected unintuitive interface design (course survey, p. 6).</p>
+      </article>
+    </div>
+    <div class="satisfaction-strip">
+      <div class="satisfaction-main"><strong>3.0<span>/5</span></strong><div><h4 data-en="Average satisfaction" data-zh="平均滿意度">Average satisfaction</h4><p data-en="Calculated from the 11 survey ratings: three gave 2/5, five gave 3/5, and three gave 4/5." data-zh="依 11 份問卷計算：3 人給 2 分、5 人給 3 分、3 人給 4 分。">Calculated from the 11 survey ratings: three gave 2/5, five gave 3/5, and three gave 4/5.</p></div></div>
+      <div class="rating-distribution" role="img" aria-label="Satisfaction distribution: 1 star zero, 2 stars three people, 3 stars five people, 4 stars three people, 5 stars zero."><div><span>1</span><i style="--w:0%"></i><b>0</b></div><div><span>2</span><i style="--w:60%"></i><b>3</b></div><div><span>3</span><i style="--w:100%"></i><b>5</b></div><div><span>4</span><i style="--w:60%"></i><b>3</b></div><div><span>5</span><i style="--w:0%"></i><b>0</b></div></div>
+    </div>
+
+    <h3 class="subsection-title" data-en="Research-Informed Persona" data-zh="由研究啟發的 Persona">Research-Informed Persona</h3>
+    <article class="persona-card">
+      <div class="persona-top"><div class="persona-avatar">M</div><div><div class="persona-title-row"><h4>Mandy</h4><span class="persona-pill" data-en="BUDGET-CONSCIOUS TRAVELER" data-zh="預算導向旅客">BUDGET-CONSCIOUS TRAVELER</span></div><strong data-en="29 · Sales professional · Taipei" data-zh="29 歲 · 銷售工作 · 臺北">29 · Sales professional · Taipei</strong><p data-en="Mandy enjoys solo trips to Japan, values affordable flights, and wants an efficient booking experience so she can spend her budget on the trip itself." data-zh="Mandy 喜歡獨自到日本旅行，重視便宜機票，希望能有效率地訂票，將預算留給旅行本身。">Mandy enjoys solo trips to Japan, values affordable flights, and wants an efficient booking experience so she can spend her budget on the trip itself.</p></div></div>
+      <div class="persona-columns"><div><h5 data-en="Goals" data-zh="目標">Goals</h5><p data-en="Find low fares and book quickly without unnecessary detours." data-zh="找到低票價，快速完成訂購，不想被多餘步驟拖慢。">Find low fares and book quickly without unnecessary detours.</p></div><div><h5 data-en="Pain Points" data-zh="痛點">Pain Points</h5><p data-en="Too many steps, small text, confusing controls, and important details that are hard to find." data-zh="步驟過多、字體太小、按鈕不明確、重要資訊難找。">Too many steps, small text, confusing controls, and important details that are hard to find.</p></div><div><h5 data-en="Needs" data-zh="需求">Needs</h5><p data-en="An intuitive, legible flow with clear prices, flight details, and review points." data-zh="直觀、清楚易讀的流程，能快速查看票價、航班與訂單。">An intuitive, legible flow with clear prices, flight details, and review points.</p></div></div>
+      <p class="persona-note" data-en="Persona synthesized for the course presentation (p. 7), not a profile of an identified survey respondent." data-zh="Persona 依課堂簡報第 7 頁整理，並非指認某位問卷受訪者。">Persona synthesized for the course presentation (p. 7), not a profile of an identified survey respondent.</p>
+    </article>
+
+    <h3 class="subsection-title" data-en="Three Key Insights" data-zh="三個核心洞察">Three Key Insights</h3>
+    <div class="insights-grid">
+      <article class="insight-card"><span class="insight-icon">◇</span><span class="insight-label" data-gh-en="INSIGHT 01" data-gh-zh="洞察 01">INSIGHT 01</span><h4 data-en="Price Attracts; UX Must Support" data-zh="價格吸引使用者，體驗留住流暢度">Price Attracts; UX Must Support</h4><p data-en="All respondents selected affordability, yet many also struggled with the app's interface." data-zh="所有受訪者都重視便宜票價，但不少人也遇到介面操作問題。">All respondents selected affordability, yet many also struggled with the app's interface.</p><div class="implication"><strong data-gh-en="DESIGN RESPONSE" data-gh-zh="設計回應">DESIGN RESPONSE</strong><p data-en="Keep low-fare search easy and make the booking path predictable." data-zh="讓搜尋低價機票更容易，訂票路徑更可預期。">Keep low-fare search easy and make the booking path predictable.</p></div></article>
+      <article class="insight-card"><span class="insight-icon">⇄</span><span class="insight-label" data-gh-en="INSIGHT 02" data-gh-zh="洞察 02">INSIGHT 02</span><h4 data-en="Reduce Repeated Decisions" data-zh="減少重複選擇">Reduce Repeated Decisions</h4><p data-en="Switching between departure/return flights, seats, and baggage can interrupt progress." data-zh="去回程、座位與行李反覆切換，容易中斷訂票節奏。">Switching between departure/return flights, seats, and baggage can interrupt progress.</p><div class="implication"><strong data-gh-en="DESIGN RESPONSE" data-gh-zh="設計回應">DESIGN RESPONSE</strong><p data-en="Combine related choices and simplify the overall flow." data-zh="合併相關選擇，重新簡化整體流程。">Combine related choices and simplify the overall flow.</p></div></article>
+      <article class="insight-card"><span class="insight-icon">☷</span><span class="insight-label" data-gh-en="INSIGHT 03" data-gh-zh="洞察 03">INSIGHT 03</span><h4 data-en="Hierarchy Builds Confidence" data-zh="清晰層級讓人更安心">Hierarchy Builds Confidence</h4><p data-en="Users need to see essential information, especially flight details and the final amount, without searching through clutter." data-zh="旅客需要快速看到航班重點及最後金額，而不是在雜亂資訊中尋找。">Users need to see essential information, especially flight details and the final amount, without searching through clutter.</p><div class="implication"><strong data-gh-en="DESIGN RESPONSE" data-gh-zh="設計回應">DESIGN RESPONSE</strong><p data-en="Prioritize key data and unify the interface's visual language." data-zh="凸顯重要資訊，統一整體視覺語言。">Prioritize key data and unify the interface's visual language.</p></div></article>
+    </div>
+    <div class="highlight-line design-opportunity"><span class="highlight-mark"></span><div><strong data-gh-en="DESIGN OPPORTUNITY" data-gh-zh="設計機會">DESIGN OPPORTUNITY</strong><p data-en="Make affordable air travel easier to book by reducing effort, improving clarity, and letting travelers focus on the trip — not the interface." data-zh="透過減少操作負擔、強化清晰度，讓旅客把注意力放在旅行，而不是介面。">Make affordable air travel easier to book by reducing effort, improving clarity, and letting travelers focus on the trip — not the interface.</p></div></div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="case-section" id="process">
+    <div class="section-heading"><h2 data-en="Process & Approach" data-zh="設計過程與方法">Process &amp; Approach</h2></div>
+    <h3 data-en="From a 13-Step Flow to a More Focused Journey" data-zh="從 13 步驟整理成更聚焦的訂票旅程">From a 13-Step Flow to a More Focused Journey</h3>
+    <p class="section-lead" data-en="I mapped the original booking flow, audited the individual screens, and prioritized the issues that would have the largest impact on clarity and effort. The redesign proposed eight stages instead of thirteen; this is a design-stage comparison, not a measured time saving." data-zh="我先整理原本的訂票流程、逐頁分析介面，再依據對操作理解與負擔的影響來排序改善事項。提案將十三個階段整理成八個；這是設計流程對照，不是已量測的時間節省。">I mapped the original booking flow, audited the individual screens, and prioritized the issues that would have the largest impact on clarity and effort. The redesign proposed eight stages instead of thirteen; this is a design-stage comparison, not a measured time saving.</p>
+    <div class="flow-summary">
+      <div class="flow-stage flow-old"><span data-en="Original flow" data-zh="原始流程">Original flow</span><strong>13</strong><small data-en="documented stages" data-zh="個階段">documented stages</small></div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-stage flow-new"><span data-en="Redesigned flow" data-zh="重新規劃的流程">Redesigned flow</span><strong>8</strong><small data-en="proposed stages" data-zh="個提案階段">proposed stages</small></div>
+      <div class="flow-note"><b data-en="Consolidating related choices" data-zh="合併相關選擇">Consolidating related choices</b><p data-en="Round-trip flight selection, seats, baggage, and the final review were reorganized to reduce navigation between screens." data-zh="重新安排去回程航班、座位、行李與最後確認，減少畫面之間反覆切換。">Round-trip flight selection, seats, baggage, and the final review were reorganized to reduce navigation between screens.</p></div>
+    </div>
+    <div class="process-rows">
+      <div class="process-row"><span>01</span><h4 data-en="Listen & Observe" data-zh="蒐集問題">Listen &amp; Observe</h4><p data-en="Review App Store feedback and analyze the 11-response questionnaire." data-zh="整理 App Store 評論與 11 份問卷。">Review App Store feedback and analyze the 11-response questionnaire.</p></div>
+      <div class="process-row"><span>02</span><h4 data-en="Audit the Flow" data-zh="盤點流程">Audit the Flow</h4><p data-en="Identify repeated steps, unclear labels, missing prices, and fragmented round-trip tasks." data-zh="找出重複步驟、不清楚的標籤、缺少總價與去回程操作片段化。">Identify repeated steps, unclear labels, missing prices, and fragmented round-trip tasks.</p></div>
+      <div class="process-row"><span>03</span><h4 data-en="Prioritize Fixes" data-zh="排列改善優先順序">Prioritize Fixes</h4><p data-en="Focus on consolidating flight, seat and baggage decisions, clarifying totals, and standardizing controls." data-zh="優先整合航班／座位／行李選擇、強化總金額呈現及統一操作元件。">Focus on consolidating flight, seat and baggage decisions, clarifying totals, and standardizing controls.</p></div>
+      <div class="process-row"><span>04</span><h4 data-en="Redesign & Test" data-zh="重設計與測試">Redesign &amp; Test</h4><p data-en="Create screen-level before/after designs, prototype the booking journey, and run a small usability task." data-zh="製作逐頁 Before／After、訂票原型，並進行小規模任務測試。">Create screen-level before/after designs, prototype the booking journey, and run a small usability task.</p></div>
+    </div>
+    <h3 class="subsection-title" data-en="Pain Point → Design Response" data-zh="痛點 → 設計回應">Pain Point → Design Response</h3>
+    <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th data-en="USER FRICTION" data-zh="使用阻礙">USER FRICTION</th><th data-en="REDESIGN DECISION" data-zh="重新設計的決策">REDESIGN DECISION</th></tr></thead><tbody><tr><td data-en="Repeated departure / return tasks" data-zh="去回程操作重複">Repeated departure / return tasks</td><td data-en="Combine and streamline related booking actions" data-zh="整合相關訂票操作">Combine and streamline related booking actions</td></tr><tr><td data-en="Crowded search and flight screens" data-zh="搜尋與航班畫面擁擠">Crowded search and flight screens</td><td data-en="Remove redundant buttons and elevate essential information" data-zh="移除多餘按鈕，凸顯重要資訊">Remove redundant buttons and elevate essential information</td></tr><tr><td data-en="Scattered seat and baggage choices" data-zh="座位與行李選擇分散">Scattered seat and baggage choices</td><td data-en="Group add-ons into a clearer selection experience" data-zh="將加購項目整合成更清晰的選擇體驗">Group add-ons into a clearer selection experience</td></tr><tr><td data-en="Unclear final price and payment grouping" data-zh="最終價格與付款方式不清楚">Unclear final price and payment grouping</td><td data-en="Display the order total and organize payment options" data-zh="清楚呈現總金額並分類付款選項">Display the order total and organize payment options</td></tr></tbody></table></div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="case-section" id="solution">
+    <div class="section-heading"><h2 data-en="The Solution" data-zh="設計方案">The Solution</h2></div>
+    <p class="section-lead" data-en="The redesign covers the complete booking journey, from initial flight search through payment confirmation." data-zh="這次重新設計涵蓋從搜尋機票到付款完成的完整旅程。">The redesign covers the complete booking journey, from initial flight search through payment confirmation.</p>
+    <div class="solution-grid">
+      <article class="solution-feature"><span class="icon-disc">⌕</span><h3 data-en="01 · A Cleaner Search" data-zh="01 · 更清楚的搜尋">01 · A Cleaner Search</h3><p data-en="Removed redundant navigation, aligned fields, introduced search history, and proposed a nearby-airport shortcut." data-zh="刪除重複導覽、對齊欄位、新增歷史搜尋紀錄及鄰近機場快捷選項。">Removed redundant navigation, aligned fields, introduced search history, and proposed a nearby-airport shortcut.</p></article>
+      <article class="solution-feature"><span class="icon-disc">✈</span><h3 data-en="02 · Easier Flight Selection" data-zh="02 · 更容易選擇航班">02 · Easier Flight Selection</h3><p data-en="Reorganized outbound/return information and made key flight details easier to scan." data-zh="重新整理去回程資訊，讓重要航班細節更容易瀏覽。">Reorganized outbound/return information and made key flight details easier to scan.</p></article>
+      <article class="solution-feature"><span class="icon-disc">☷</span><h3 data-en="03 · Less Fragmented Add-ons" data-zh="03 · 集中選擇加購項目">03 · Less Fragmented Add-ons</h3><p data-en="Combined seat and baggage tasks, made the selection sequence clearer, and moved niche sports equipment into special baggage." data-zh="整合座位與行李任務，讓選擇順序更清楚，並將較少使用的運動用品放入特殊行李選單。">Combined seat and baggage tasks, made the selection sequence clearer, and moved niche sports equipment into special baggage.</p></article>
+      <article class="solution-feature"><span class="icon-disc">✓</span><h3 data-en="04 · Clear Review & Payment" data-zh="04 · 清晰的確認與付款">04 · Clear Review &amp; Payment</h3><p data-en="Grouped passenger and order details, displayed the total amount, organized payment methods, and added a completion screen." data-zh="整合旅客與訂單資料、顯示總金額、分類付款方式，並新增訂購完成畫面。">Grouped passenger and order details, displayed the total amount, organized payment methods, and added a completion screen.</p></article>
+    </div>
+    <div class="support-strip"><span class="icon-disc">Aa</span><div><strong data-en="A Consistent Visual Language" data-zh="一致的視覺語言">A Consistent Visual Language</strong><p data-en="The redesign uses Peach-inspired purple with white and gray, clearer type hierarchy, standardized controls, and less repetitive content." data-zh="重新設計沿用樂桃品牌紫色，搭配白與灰、清楚的字體層級、一致的按鈕及更精簡的資訊。">The redesign uses Peach-inspired purple with white and gray, clearer type hierarchy, standardized controls, and less repetitive content.</p></div></div>
+  </section>
+
+  <!-- PROTOTYPE -->
+  <section class="case-section" id="prototype">
+    <div class="section-heading"><h2 data-en="Interactive Prototype" data-zh="互動原型">Interactive Prototype</h2></div>
+    <p class="section-lead" data-en="Try the refined booking prototype: every step works, from search to the e-ticket. Choose a stage to jump to that screen; the comparison with the original Peach app below switches with it." data-zh="直接操作精修後的訂票原型：從搜尋到電子機票，每一步都能點。選擇上方階段即可跳到該畫面，下方與原始樂桃 App 的對照圖也會一起切換。">Try the refined booking prototype: every step works, from search to the e-ticket. Choose a stage to jump to that screen; the comparison with the original Peach app below switches with it.</p>
+    <div class="prototype-nav" role="group" aria-label="Choose booking stage">
+      <button class="stage-button active" type="button" data-stage="search" aria-pressed="true" data-en="Search" data-zh="航班搜尋">Search</button>
+      <button class="stage-button" type="button" data-stage="flight" aria-pressed="false" data-en="Flights" data-zh="選擇航班">Flights</button>
+      <button class="stage-button" type="button" data-stage="passenger" aria-pressed="false" data-en="Passenger" data-zh="旅客資料">Passenger</button>
+      <button class="stage-button" type="button" data-stage="seats" aria-pressed="false" data-en="Seats & Bags" data-zh="座位與行李">Seats &amp; Bags</button>
+      <button class="stage-button" type="button" data-stage="review" aria-pressed="false" data-en="Review" data-zh="訂單確認">Review</button>
+      <button class="stage-button" type="button" data-stage="payment" aria-pressed="false" data-en="Payment" data-zh="付款">Payment</button>
+    </div>
+    <div class="pa-live">
+      <div class="pa-device"><div class="pa-bezel"><iframe id="prototype-frame" src="./prototype/index.html#search" title="Peach Aviation refined booking prototype" loading="lazy"></iframe></div></div>
+      <div class="pa-live-copy">
+        <span class="eyebrow" data-en="INTERACTIVE PROTOTYPE · REFINED" data-zh="互動原型 · 精修版">INTERACTIVE PROTOTYPE · REFINED</span>
+        <div class="prototype-description"><span class="prototype-page-number" id="stage-page">01 / 06</span><div><h3 id="stage-title">Cleaner flight search</h3><p id="stage-description">Remove duplicated buttons, align search fields, and add practical shortcuts.</p></div></div>
+        <div class="pa-refined"><strong data-en="WHAT I REFINED" data-zh="我精修了什麼">WHAT I REFINED</strong><p id="stage-refined"></p></div>
+        <p class="pa-hint" data-en="Tap inside the phone — fields, fares, seats, bags and payment options all respond. The interface is in Traditional Chinese." data-zh="直接在手機畫面中操作：欄位、票種、座位、行李與付款選項都會回應。介面為繁體中文。">Tap inside the phone — fields, fares, seats, bags and payment options all respond. The interface is in Traditional Chinese.</p>
+        <a class="pa-open" href="./prototype/index.html" target="_blank" rel="noopener"><span data-en="Open in a new tab ↗" data-zh="在新分頁開啟 ↗">Open in a new tab ↗</span></a>
+      </div>
+    </div>
+    <h3 class="subsection-title" data-en="Original App → Redesign" data-zh="原始 App → Redesign">Original App → Redesign</h3>
+    <figure class="pa-compare"><div class="compare-stage">
+      <button class="compare-arrow prev" type="button" data-step="-1" aria-label="Previous stage">‹</button>
+      <img id="compare-image" src="./images/compare-search.webp" alt="Flight search: original Peach app and refined prototype side by side" width="2400" height="1500" loading="lazy">
+      <button class="compare-arrow next" type="button" data-step="1" aria-label="Next stage">›</button>
+    </div>
+    <div class="compare-pager">
+      <button class="pager-btn" type="button" data-step="-1"><span data-en="← Previous" data-zh="← 上一頁">← Previous</span></button>
+      <span class="pager-count" id="compare-count">01 / 06</span>
+      <button class="pager-btn" type="button" data-step="1"><span data-en="Next →" data-zh="下一頁 →">Next →</span></button>
+    </div>
+    <figcaption id="compare-caption">Left: the original Peach app (2024 screenshot). Right: my redesign (interactive prototype). Use the arrows or Previous / Next to switch.</figcaption></figure>
+    <div class="version-note">
+      <div>
+        <strong data-en="About this version" data-zh="關於這個版本">About this version</strong>
+        <p data-en="This was my first UX project, done with two teammates in a 2024 course. After the course I refined it on my own: I redrew the screens and rebuilt the whole booking flow as the working prototype above, adding interactions such as date pickers, fare comparison, seat selection and payment. What you see here is the refined version."
+           data-zh="這是我的第一個 UX 專案，2024 年與兩位組員在課堂上完成。課程結束後我自己再精修：重新繪製畫面，並把整個訂票流程重做成上方可操作的原型，補上日期選擇、票種比較、選位與付款等互動。這裡呈現的是精修後的版本。">This was my first UX project, done with two teammates in a 2024 course. After the course I refined it on my own: I redrew the screens and rebuilt the whole booking flow as the working prototype above, adding interactions such as date pickers, fare comparison, seat selection and payment. What you see here is the refined version.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section class="case-section" id="outcomes">
+    <div class="section-heading"><h2 data-en="Outcomes & Impact" data-zh="成果與影響">Outcomes &amp; Impact</h2></div>
+    <div class="test-banner"><span class="test-icon">✦</span><div><span data-gh-en="USABILITY TEST · COURSE PROJECT" data-gh-zh="易用性測試 · 課程專案">USABILITY TEST · COURSE PROJECT</span><h3 data-en="Three Participants. One Booking Scenario." data-zh="三位受試者，一項訂票任務。">Three Participants. One Booking Scenario.</h3><p data-en="Participants were asked to book a budget-focused Taipei-to-Osaka itinerary departing February 10 and returning February 15. All three completed the task in the prototype test." data-zh="受試者的任務是預訂 2 月 10 日臺北出發、2 月 15 日大阪回程、以低預算為主的行程。三位受試者皆完成原型任務。">Participants were asked to book a budget-focused Taipei-to-Osaka itinerary departing February 10 and returning February 15. All three completed the task in the prototype test.</p></div></div>
+    <div class="outcome-columns">
+      <div><h3 class="subsection-title" data-en="Prototype Test Results" data-zh="原型測試結果">Prototype Test Results</h3><div class="metrics-grid"><div class="metric-card"><span data-gh-en="TASK COMPLETION" data-gh-zh="任務完成率">TASK COMPLETION</span><strong>100%</strong><p data-en="3 of 3 participants completed the assigned task" data-zh="3／3 位受試者完成指定任務">3 of 3 participants completed the assigned task</p></div><div class="metric-card"><span data-gh-en="OBSERVED TASK TIMES" data-gh-zh="觀察到的任務時間">OBSERVED TASK TIMES</span><strong>3:30–4:03</strong><p data-en="A: 3:30 · B: 4:03 · C: 3:30" data-zh="A：3:30 · B：4:03 · C：3:30">A: 3:30 · B: 4:03 · C: 3:30</p></div></div><p class="test-disclaimer" data-en="Small classroom test (n=3). The slide also lists an average of ‘3.54’, which does not match the three stated times; this page reports the individual results instead. The study did not establish an improvement against the old app." data-zh="這是小規模課堂測試（n=3）。原簡報另標示平均值「3.54」，與三筆時間不一致，因此本頁使用個別結果。這項測試沒有證實相較舊版 App 的提升幅度。">Small classroom test (n=3). The slide also lists an average of ‘3.54’, which does not match the three stated times; this page reports the individual results instead. The study did not establish an improvement against the old app.</p></div>
+      <div><h3 class="subsection-title" data-en="What I Delivered" data-zh="我的專案成果">What I Delivered</h3><div class="delivered-list"><article><span>01</span><div><h4 data-en="Research & Persona" data-zh="研究與 Persona">Research &amp; Persona</h4><p data-en="App review audit, questionnaire analysis, and a traveler persona." data-zh="App 評論、問卷分析與旅客 Persona。">App review audit, questionnaire analysis, and a traveler persona.</p></div></article><article><span>02</span><div><h4 data-en="Streamlined Booking Flow" data-zh="精簡的訂票流程">Streamlined Booking Flow</h4><p data-en="A proposed 13-to-8-stage reorganization and prioritized UX changes." data-zh="13 至 8 個階段的流程重組，以及有優先順序的 UX 改善。">A proposed 13-to-8-stage reorganization and prioritized UX changes.</p></div></article><article><span>03</span><div><h4 data-en="Refined Prototype & Test" data-zh="精修原型與測試">Refined Prototype &amp; Test</h4><p data-en="A three-person task test in the course, then an end-to-end interactive prototype I refined afterwards." data-zh="課堂中的三人任務測試，以及課後由我精修的完整訂票互動原型。">A three-person task test in the course, then an end-to-end interactive prototype I refined afterwards.</p></div></article></div></div>
+    </div>
+    <div class="highlight-line"><span class="highlight-mark"></span><div><strong data-gh-en="WHAT THE RESULTS MEAN" data-gh-zh="結果代表的意義">WHAT THE RESULTS MEAN</strong><p data-en="The prototype was feasible for the three assigned testers to complete, but broader testing and a direct baseline comparison are needed to verify whether the redesign improves booking speed or usability." data-zh="原型能讓三位測試者完成指定任務，但仍需更多測試及與舊版的直接比較，才能驗證是否真的提升訂票速度與易用性。">The prototype was feasible for the three assigned testers to complete, but broader testing and a direct baseline comparison are needed to verify whether the redesign improves booking speed or usability.</p></div></div>
+  </section>
+
+  <!-- REFLECTION -->
+  <section class="case-section reflection" id="reflection">
+    <div class="section-heading"><h2 data-en="Reflection & Learning" data-zh="反思與收穫">Reflection &amp; Learning</h2></div>
+    <h3 data-en="My First UI/UX Project Taught Me to Question Every Step" data-zh="我的第一個 UI/UX 專案，讓我學會重新思考每個步驟">My First UI/UX Project Taught Me to Question Every Step</h3>
+    <p data-en="Peach Aviation was my first opportunity to move beyond how an interface looks and think about how a person actually moves through a product. I learned to start with evidence, trace frustration back to individual decisions, and make changes that serve a clear purpose." data-zh="Peach Aviation 是我第一次真正從介面外觀走向使用流程，思考使用者如何完成產品中的任務。我開始學習從研究出發，將挫折對應到具體決策，再為每一項改動找到清楚的目的。">Peach Aviation was my first opportunity to move beyond how an interface looks and think about how a person actually moves through a product. I learned to start with evidence, trace frustration back to individual decisions, and make changes that serve a clear purpose.</p>
+    <p data-en="Looking back, I would test the old and redesigned flows with a larger, more varied group, measure time-on-task and errors consistently, and explore edge cases such as changing flights or correcting passenger details. Those next steps would help separate promising design ideas from proven improvements." data-zh="回頭看，我希望能邀請更多元的使用者比較新舊流程，以一致的方式量測完成時間與錯誤，並納入更改航班、修正旅客資料等例外情境。這些補強能幫助我區分「有潛力的設計」與「已驗證的改善」。">Looking back, I would test the old and redesigned flows with a larger, more varied group, measure time-on-task and errors consistently, and explore edge cases such as changing flights or correcting passenger details. Those next steps would help separate promising design ideas from proven improvements.</p>
+    <blockquote class="reflection-quote"><p data-en="Good UX isn't about adding more features. It's about removing unnecessary effort so people can get where they need to go." data-zh="好的 UX 不是一味增加功能，而是減少不必要的負擔，讓人更順利地到達想去的地方。">Good UX isn't about adding more features. It's about removing unnecessary effort so people can get where they need to go.</p></blockquote>
+    
+  </section>
+  <nav class="gh-case-nav" aria-label="Project navigation"><a class="gh-prev" href="../../index.html#projects"><small data-gh-en="Back to" data-gh-zh="返回">Back to</small><b data-gh-en="← Side Projects" data-gh-zh="← 個人專案">← Side Projects</b></a><a class="gh-next" href="../safefriend/safefriend.html"><small data-gh-en="Next project" data-gh-zh="下一個專案">Next project</small><b data-gh-en="Safe Friend →" data-gh-zh="Safe Friend →">Safe Friend →</b></a></nav>
+  </main>
+<footer class="gh-footer"><p data-gh-en="© 2026 Elly Wah. All rights reserved." data-gh-zh="© 2026 華蘊涵（Elly Wah）版權所有。">© 2026 Elly Wah. All rights reserved.</p></footer>
+</body>
+</html>

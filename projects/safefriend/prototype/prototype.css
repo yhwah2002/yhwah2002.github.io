@@ -1,0 +1,12 @@
+/* Safe Friend — interactive prototype (embedded in safefriend.html via iframe) */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #F6F3EE; }
+a { color: inherit; text-decoration: none; }
+button, input { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #3461ff; outline-offset: 2px; }
+.stage { position: absolute; top: 0; left: 0; width: 390px; height: 844px; transform-origin: 0 0; }
+.screen { position: absolute; top: 0; left: 0; font-family: 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif !important; }
+.screen[hidden] { display: none !important; }
+.screen button, .screen a { transition: transform .12s ease, background-color .15s ease; }
+.screen button:active, .screen a:active { transform: scale(.98); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .screen button, .screen a { transition: none; } }

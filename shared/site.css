@@ -1,0 +1,349 @@
+/* =====================================================
+   SHARED SITE LAYER — Elly Wah's Portfolio
+   Loaded on every page AFTER the page's own stylesheet.
+   Keeps the header, footer, typography scale, page width,
+   back / next links and scroll animations consistent.
+   ===================================================== */
+
+:root {
+  --gh-bg: #faf9f7;
+  --gh-ink: #101a35;
+  --gh-muted: #60708c;
+  --gh-accent: #3461ff;
+  --gh-line: #dce1e8;
+  --gh-soft: #eef2ff;
+  --gh-font: "DM Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --gh-header-h: 72px;
+  --gh-container: 1440px;
+  --gh-case-width: 1200px;
+  --gh-gutter: 40px;
+  --gh-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+@media (max-width: 1200px) { :root { --gh-gutter: 28px; } }
+@media (max-width: 900px)  { :root { --gh-gutter: 20px; --gh-header-h: 64px; } }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--gh-header-h) + 18px); }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; }
+
+/* ---------- Reading progress (case studies) ---------- */
+.gh-progress {
+  position: fixed; top: 0; left: 0; z-index: 1200;
+  height: 3px; width: 100%;
+  background: var(--gh-accent);
+  transform-origin: 0 50%; transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* =====================================================
+   1. GLOBAL HEADER (project pages)
+   Mirrors the homepage header exactly.
+   ===================================================== */
+.gh-header {
+  position: sticky; top: 0; z-index: 1000;
+  width: 100%;
+  background: var(--gh-bg);
+  border-top: 1px solid #ccc;
+  transition: box-shadow .25s ease;
+  font-family: var(--gh-font);
+}
+.gh-header.is-scrolled,
+.header.is-scrolled { box-shadow: 0 1px 0 var(--gh-line), 0 8px 24px rgba(16, 26, 53, .05); }
+
+.gh-bar {
+  width: 100%; max-width: var(--gh-container);
+  min-height: var(--gh-header-h);
+  margin: 0 auto; padding: 0 var(--gh-gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.gh-logo {
+  color: var(--gh-ink); text-decoration: none;
+  font-size: 23px; font-weight: 500; letter-spacing: -.8px; white-space: nowrap;
+}
+.gh-nav { display: flex; align-items: center; gap: 70px; }
+.gh-nav a {
+  position: relative; display: inline-block; padding: 10px 0;
+  color: var(--gh-ink); text-decoration: none;
+  font-size: 19px; font-weight: 400; white-space: nowrap;
+  transition: color .2s ease;
+}
+.gh-nav a::after {
+  content: ""; position: absolute; left: 0; bottom: 3px;
+  width: 100%; height: 2px; background: var(--gh-ink);
+  transform: scaleX(0); transform-origin: center; transition: transform .3s ease;
+}
+.gh-nav a:hover { color: var(--gh-accent); }
+.gh-nav a:hover::after, .gh-nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+.gh-lang { display: flex; align-items: center; flex-shrink: 0; }
+.gh-lang button {
+  border: 0; background: transparent; color: var(--gh-ink);
+  padding: 12px 16px; font: inherit; font-size: 16px; cursor: pointer;
+  transition: background-color .2s ease;
+}
+.gh-lang button:hover { background: #ececec; }
+.gh-lang button.active,
+.gh-lang button.is-active,
+.gh-lang button[aria-pressed="true"] { background: #e0e0e0; }
+
+.gh-menu {
+  display: none; border: 0; background: none; color: var(--gh-ink);
+  font-size: 27px; line-height: 1; padding: 6px; cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  .gh-nav { gap: 28px; }
+  .gh-nav a { font-size: 16px; }
+}
+@media (max-width: 900px) {
+  .gh-bar { flex-wrap: wrap; padding: 10px var(--gh-gutter); gap: 12px; min-height: var(--gh-header-h); }
+  .gh-logo { font-size: 19px; margin-right: auto; }
+  .gh-lang { order: 2; }
+  .gh-lang button { font-size: 13px; padding: 8px; }
+  .gh-menu { display: block; order: 1; }
+  .gh-nav {
+    order: 4; width: 100%; display: none;
+    flex-direction: column; align-items: flex-start; gap: 18px; padding: 14px 0 22px;
+  }
+  .gh-nav.open { display: flex; }
+}
+@media (max-width: 480px) {
+  .gh-logo { font-size: 17px; }
+  .gh-lang button { font-size: 12px; padding: 6px; }
+}
+
+/* =====================================================
+   2. CASE-STUDY PAGE FRAME (body.gh-case)
+   ===================================================== */
+body.gh-case {
+  margin: 0;
+  background: var(--gh-bg);
+  color: var(--gh-ink);
+  font-family: var(--gh-font);
+  overflow-x: hidden;
+}
+
+/* One reading width for every case study */
+body.gh-case main {
+  width: 100%;
+  max-width: calc(var(--gh-case-width) + 2 * var(--gh-gutter));
+  margin-left: auto; margin-right: auto;
+  padding-left: var(--gh-gutter); padding-right: var(--gh-gutter);
+  box-sizing: border-box;
+}
+
+/* Hero title */
+body.gh-case main h1 {
+  font-size: clamp(40px, 5.4vw, 68px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+/* Section titles — one style everywhere */
+body.gh-case .case-section > h2,
+body.gh-case .section-title,
+body.gh-case .section-heading > h2 {
+  margin: 0 0 26px;
+  padding: 0;
+  border: 0;
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--gh-ink);
+}
+body.gh-case .section-title { display: block; }
+body.gh-case .section-title::before,
+body.gh-case .section-heading::after { display: none; }
+body.gh-case .section-heading { margin-bottom: 0; display: block; }
+
+/* Sections: same rhythm and divider on every page */
+body.gh-case .case-section {
+  margin: 0;
+  padding: 56px 0;
+  border-top: 1px solid var(--gh-line);
+  scroll-margin-top: calc(var(--gh-header-h) + 12px);
+}
+@media (max-width: 760px) {
+  body.gh-case .case-section { padding: 42px 0; }
+}
+
+/* ---------- Back link (top of every case study) ---------- */
+.gh-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 0 0 36px;
+  color: var(--gh-accent); text-decoration: none;
+  font-size: 14px; font-weight: 600;
+  transition: gap .2s ease;
+}
+.gh-back:hover { gap: 10px; }
+.gh-back-wrap { display: block; padding-top: 44px; }
+@media (max-width: 760px) { .gh-back-wrap { padding-top: 28px; } .gh-back { margin-bottom: 26px; } }
+
+/* ---------- Bottom navigation (back + next project) ---------- */
+.gh-case-nav {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin: 24px 0 80px; padding-top: 32px;
+  border-top: 1px solid var(--gh-line);
+}
+.gh-case-nav a {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 22px 24px; border: 1px solid var(--gh-line); border-radius: 10px;
+  background: #fff; color: var(--gh-ink); text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.gh-case-nav a:hover { border-color: var(--gh-accent); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(16, 26, 53, .06); }
+.gh-case-nav small { font-size: 12px; font-weight: 600; letter-spacing: 1.4px; color: var(--gh-accent); text-transform: uppercase; }
+.gh-case-nav b { font-size: 19px; font-weight: 600; letter-spacing: -.3px; }
+.gh-case-nav .gh-next { text-align: right; align-items: flex-end; }
+.gh-case-nav .gh-only { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .gh-case-nav { grid-template-columns: 1fr; margin-bottom: 56px; }
+  .gh-case-nav .gh-next { text-align: left; align-items: flex-start; }
+}
+
+/* =====================================================
+   3. GLOBAL FOOTER (project pages) — same as homepage
+   ===================================================== */
+.gh-footer {
+  border-top: 1px solid var(--gh-line);
+  padding: 30px;
+  text-align: center;
+  font-family: var(--gh-font);
+  font-size: 14px;
+  color: var(--gh-muted);
+  background: var(--gh-bg);
+}
+
+/* =====================================================
+   4. SCROLL ANIMATIONS
+   Content stays visible if JavaScript is unavailable:
+   the hidden state only applies once html.gh-js is set.
+   ===================================================== */
+html.gh-js .gh-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .75s var(--gh-ease), transform .75s var(--gh-ease);
+  transition-delay: var(--gh-delay, 0ms);
+}
+html.gh-js .gh-reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Back to top ---------- */
+.gh-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 900;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--gh-line); background: rgba(255, 255, 255, .94);
+  color: var(--gh-ink); font-size: 18px; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(16, 26, 53, .1);
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, border-color .2s ease;
+}
+.gh-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.gh-top:hover { border-color: var(--gh-accent); color: var(--gh-accent); }
+
+/* =====================================================
+   5. HOMEPAGE — section snapping, dot navigation, scroll cue
+   ===================================================== */
+html.gh-home { scroll-snap-type: y proximity; }
+html.gh-home #about,
+html.gh-home #experience,
+html.gh-home .career-overview,
+html.gh-home .experience-heading,
+html.gh-home #projects,
+html.gh-home #contact { scroll-snap-align: start; }
+
+.gh-dots {
+  position: fixed; right: 14px; top: 50%; z-index: 900;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.gh-dots button {
+  position: relative; width: 12px; height: 12px; padding: 0;
+  border-radius: 50%; border: 2px solid #b9c3d6; background: var(--gh-bg);
+  cursor: pointer; transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.gh-dots button:hover { border-color: var(--gh-accent); transform: scale(1.15); }
+.gh-dots button.is-active { border-color: var(--gh-accent); background: var(--gh-accent); }
+.gh-dots button span {
+  position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+  padding: 4px 10px; border-radius: 6px; background: var(--gh-ink); color: #fff;
+  font: 500 12px/1.4 var(--gh-font); white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+.gh-dots button:hover span, .gh-dots button:focus-visible span { opacity: 1; }
+@media (max-width: 1100px) { .gh-dots { display: none; } }
+
+.gh-cue {
+  grid-column: 1 / -1; justify-self: center;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 8px;
+  margin-top: 6px; border: 0; background: none; cursor: pointer;
+  color: var(--gh-muted); font: 500 12px var(--gh-font); letter-spacing: 2px; text-transform: uppercase;
+}
+.gh-cue i {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--gh-line); font-style: normal; font-size: 18px; color: var(--gh-ink);
+  animation: gh-bob 2.2s ease-in-out infinite;
+}
+.gh-cue:hover i { border-color: var(--gh-accent); color: var(--gh-accent); }
+@keyframes gh-bob { 50% { transform: translateY(6px); } }
+
+/* =====================================================
+   6. RESPONSIVE SAFETY NETS
+   ===================================================== */
+@media (max-width: 760px) {
+  body.gh-case main h1 { letter-spacing: -0.03em; }
+  .gh-top { right: 14px; bottom: 14px; width: 42px; height: 42px; }
+}
+
+/* =====================================================
+   7. REDUCED MOTION
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.gh-home { scroll-snap-type: none; }
+  html.gh-js .gh-reveal { opacity: 1; transform: none; transition: none; }
+  .gh-cue i { animation: none; }
+  .gh-header, .gh-top, .gh-case-nav a, .gh-back { transition: none; }
+}
+
+/* =====================================================
+   8. CASE-STUDY HERO ALIGNMENT
+   ===================================================== */
+body.gh-case main { padding-top: 40px; padding-bottom: 0; }
+body.gh-case .gh-back { font-size: 14px; font-weight: 600; line-height: 1.4; margin: 0 0 34px; }
+body.gh-case .breadcrumb { margin: 0; padding: 0; }
+body.gh-case .hero-section,
+body.gh-case main > .hero,
+body.gh-case main > .case-hero { padding-top: 0; margin-top: 0; }
+
+/* Template pages: meta box → the same ruled style used on the other case studies */
+body.gh-case .case-hero .meta {
+  border: 0;
+  border-top: 1px solid var(--gh-line);
+  border-bottom: 1px solid var(--gh-line);
+  padding: 16px 0;
+  background: transparent;
+}
+@media (max-width: 760px) { body.gh-case main { padding-top: 26px; } }
+body.gh-case .hero-grid { align-items: start; }
+@media (max-width: 900px) { .gh-cue { display: none; } }
+
+/* =====================================================
+   9. PAGE-SPECIFIC RESPONSIVE FIXES
+   ===================================================== */
+/* Duolingo Senior: the desktop prototype is scaled to fit small screens (see site.js) */
+body.gh-case .desktop-overflow.gh-fit { overflow: hidden; }
+/* Safe Friend: insight table stacks on small screens */
+@media (max-width: 600px) {
+  body.gh-case .insight-table { min-width: 0; }
+  body.gh-case .insight-table thead { display: none; }
+  body.gh-case .insight-table tr { display: block; padding: 12px 16px; border-top: 1px solid #e4ebf7; }
+  body.gh-case .insight-table td { display: block; padding: 2px 0; border: 0; }
+}
+
+/* ---------- Chinese line breaking: never leave one or two characters alone on the last line ---------- */
+body { text-wrap: pretty; }
+html[lang^="zh"] :is(h1, h2, h3, h4) { text-wrap: balance; }
+html[lang^="zh"] :is(span, td, th, small, [class*="metric"] p, [class*="persona"] li) { text-wrap: balance; }

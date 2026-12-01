@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>合作申請自動化流程 · 互動原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./prototype.css">
+  <script src="./prototype.js" defer></script>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- prototype chrome: who is acting + steps -->
+  <header class="bar">
+    <div class="bar-title"><span class="bar-mark">PA</span><div><b>合作申請自動化</b><small>流程原型 · 示意資料</small></div></div>
+    <nav class="steps" aria-label="流程步驟" data-steps></nav>
+    <div class="bar-right">
+      <span class="auto-count" title="本次申請由系統自動完成的動作"><i class="dot auto"></i>自動化 <b data-auto-count>0</b> 項</span>
+      <button type="button" class="ghost-btn" data-reset>重新開始</button>
+    </div>
+  </header>
+
+  <main class="view">
+
+    <!-- ========== 02 申請表單 ========== -->
+    <section class="screen form-screen" data-screen="form" aria-label="合作申請表單" hidden>
+      <div class="browser">
+        <div class="browser-top"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url">Microsoft Forms · 合作申請表單（示意）</span></div>
+        <div class="form-wrap" data-form-scroll>
+          <div class="form-card">
+            <div class="form-banner"><span class="back-mini">申請者從合作網站點擊「合作申請」進入</span><h1>合作申請表單</h1><p>一份表單適用所有合作類型，送出後系統會依類型自動分流。</p></div>
+            <form class="fields" data-form novalidate>
+              <fieldset class="q">
+                <legend>1. 合作類型 <em>*</em></legend>
+                <div class="type-opts" data-type-opts></div>
+              </fieldset>
+              <label class="q"><span>2. 合作領域 <em>*</em></span>
+                <select data-f="field"></select></label>
+              <label class="q"><span>3. 請簡述合作內容 <em>*</em></span>
+                <textarea data-f="content" rows="3"></textarea></label>
+              <div class="q two">
+                <label><span>4. 公司名稱 <em>*</em></span><input data-f="company"></label>
+                <label><span>5. 聯絡人姓名 <em>*</em></span><input data-f="contact"></label>
+              </div>
+              <div class="q two">
+                <label><span>6. 聯絡人職稱</span><input data-f="title"></label>
+                <label><span>7. 聯絡人 Email <em>*</em></span><input data-f="email" type="email"></label>
+              </div>
+              <div class="q notice">
+                <b>8. 送出前提醒</b>
+                <p>表單送出後，請將企劃書／開發與技術流程等書面資料，寄到 <u>partnership@innovation-partners.example.com</u>，主旨請填寫「【合作類型】公司名稱_提案」。</p>
+                <label class="check"><input type="checkbox" data-f="agree"> 我了解，送出後會另外寄送書面資料</label>
+              </div>
+              <p class="form-err" data-form-err hidden></p>
+              <div class="form-actions"><span class="hint">欄位已預先填入示意資料，可以自行修改</span><button type="submit" class="primary">送出申請</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="modal" data-sent-modal hidden>
+        <div class="modal-card">
+          <span class="ok-ring big">✓</span>
+          <h2>申請已送出</h2>
+          <p data-sent-text></p>
+          <a class="primary" href="#sort">看看後台自動做了什麼 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 功能一：報名項目分流 ========== -->
+    <section class="screen split" data-screen="sort" aria-label="功能一 報名項目分流" hidden>
+      <div class="flow-panel">
+        <div class="panel-head"><span class="role-tag auto">自動化流程</span><h2>功能一：報名項目分流</h2><p>表單一送出，流程就依「合作類型」把資料寫進對應的 Excel 工作表，並回信通知申請者。</p></div>
+        <ol class="flow" data-flow="sort"></ol>
+        <div class="panel-foot"><button type="button" class="ghost-btn" data-rerun="sort">↻ 重新執行</button><a class="primary" href="#mail" data-next-btn="sort">下一步：申請者收到信 →</a></div>
+      </div>
+      <div class="work-panel">
+        <div class="app-title"><span class="app-ic xl">X</span><b>合作申請總表.xlsx</b><span class="muted">· 已同步</span></div>
+        <div class="sheet-tabs" role="tablist" data-sheet-tabs></div>
+        <div class="sheet" data-sheet></div>
+        <p class="sheet-note" data-sheet-note></p>
+      </div>
+    </section>
+
+    <!-- ========== 04 申請者信箱 ========== -->
+    <section class="screen mail" data-screen="mail" aria-label="申請者信箱" hidden>
+      <div class="mail-app">
+        <aside class="mail-side"><div class="app-title"><span class="app-ic ol">O</span><b>申請者的信箱</b></div><span class="folder on">收件匣 <b data-inbox-count>1</b></span><span class="folder">寄件備份 <b data-sent-count>0</b></span><span class="role-tag ext">外部申請者</span></aside>
+        <div class="mail-list" data-mail-list></div>
+        <div class="mail-read" data-mail-read></div>
+      </div>
+    </section>
+
+    <!-- ========== 05 功能三：收集郵件附件 ========== -->
+    <section class="screen split" data-screen="files" aria-label="功能三 收集郵件附件" hidden>
+      <div class="flow-panel">
+        <div class="panel-head"><span class="role-tag auto">自動化流程</span><h2>功能三：收集郵件附件</h2><p>系統掃描合作信箱：依主旨判斷類別，把附件存進對應資料夾，並改成統一的檔名。</p></div>
+        <ol class="flow" data-flow="files"></ol>
+        <div class="panel-foot"><button type="button" class="ghost-btn" data-rerun="files">↻ 重新執行</button><a class="primary" href="#review" data-next-btn="files">下一步：內部審核 →</a></div>
+      </div>
+      <div class="work-panel">
+        <div class="app-title"><span class="app-ic od">☁</span><b>合作申請資料</b><span class="muted">· 雲端資料夾</span></div>
+        <div class="drive">
+          <div class="tree" data-tree></div>
+          <div class="files" data-files></div>
+        </div>
+        <div class="mail-mini" data-mail-mini></div>
+      </div>
+    </section>
+
+    <!-- ========== 06 內部審核 ========== -->
+    <section class="screen review" data-screen="review" aria-label="內部審核" hidden>
+      <div class="review-head">
+        <div><span class="role-tag int">內部人員</span><h2>內部審核：在總表中填寫結果</h2><p>審核人員只需要在 Excel 勾選結果、選擇轉交單位，後續通知都交給流程處理。</p></div>
+        <div class="app-title"><span class="app-ic xl">X</span><b>合作申請總表.xlsx</b><span class="muted" data-review-sheet></span></div>
+      </div>
+      <div class="sheet review-sheet" data-review-table></div>
+      <div class="review-bar">
+        <div class="review-mine" data-review-mine></div>
+        <button type="button" class="primary" data-review-save disabled>儲存並觸發通知</button>
+      </div>
+    </section>
+
+    <!-- ========== 07 功能二：自動寄信 ========== -->
+    <section class="screen split" data-screen="notify" aria-label="功能二 自動寄信" hidden>
+      <div class="flow-panel">
+        <div class="panel-head"><span class="role-tag auto">自動化流程</span><h2>功能二：自動寄信</h2><p>審核欄位一更新，流程就寄出預設內容給對應的對象。</p></div>
+        <ol class="flow" data-flow="notify"></ol>
+        <div class="panel-foot"><button type="button" class="ghost-btn" data-rerun="notify">↻ 重新執行</button><a class="primary" href="#summary" data-next-btn="notify">看整體流程總覽 →</a></div>
+      </div>
+      <div class="work-panel">
+        <div class="app-title"><span class="app-ic ol">O</span><b>系統寄出的信件</b><span class="muted" data-notify-count></span></div>
+        <div class="sent-tabs" role="tablist" data-sent-tabs></div>
+        <div class="sent-mail" data-sent-mail></div>
+      </div>
+    </section>
+
+    <!-- ========== 08 總覽 ========== -->
+    <section class="screen summary" data-screen="summary" aria-label="整體流程總覽" hidden>
+      <div class="sum-head">
+        <div><h2>整體流程：一份申請走過的 10 個步驟</h2><p>內部人員只需要上架需求與審核，其餘的分類、回信、收件與通知都由流程自動完成。</p></div>
+        <div class="legend"><span><i class="dot int"></i>內部人員</span><span><i class="dot ext"></i>外部申請者</span><span><i class="dot auto"></i>自動化流程</span></div>
+      </div>
+      <div class="sum-body">
+        <ol class="timeline" data-timeline></ol>
+        <aside class="sum-side">
+          <div class="metric"><span>本次申請</span><b data-sum-auto>0</b><small>個動作由系統自動完成</small></div>
+          <div class="metric"><span>內部人員手動步驟</span><b>13 → 3</b><small>實習報告中的預估（上架需求、審核、最終聯繫）</small></div>
+          <div class="sum-case" data-sum-case></div>
+          <div class="sum-actions">
+            <button type="button" class="primary" data-try-other>換一種合作類型再試一次</button>
+            <button type="button" class="ghost-btn" data-reset>從表單重新開始</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</div>
+</body>
+</html>

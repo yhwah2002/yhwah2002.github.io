@@ -1,102 +1,1834 @@
+
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en" class="gh-home">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>註冊頁面</title>
-  <link rel="stylesheet" href="styles.css">
+
+  <title>Elly Wah's Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Additional styles for the new timeline point and W&T location -->
+  <style>
+    .point-7 { left: 94%; top: 25.641%; }
+    .point-7 .journey-point-content {
+      left: auto;
+      right: -10px;
+      width: 175px;
+      max-width: 175px;
+      text-align: right;
+    }
+    .journey-track { min-width: 1120px; }
+    .timeline-location {
+      margin-top: 7px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .side-project-preview { margin-top: 30px; max-width: 720px; }
+    .side-project-preview h3 { font-size: 24px; font-weight: 500; margin-bottom: 12px; }
+    .side-project-preview p { font-size: 17px; line-height: 1.7; color: var(--text-secondary); }
+    @media (max-width: 768px) {
+      .timeline-location { font-size: 13px; }
+    }
+  </style>
+
+  <!-- Shared site layer (header, animations, scroll navigation) -->
+  <link rel="stylesheet" href="shared/site.css">
+  <script>document.documentElement.classList.add('gh-js');setTimeout(function(){if(!window.__ghReady)document.documentElement.classList.remove('gh-js')},2500);</script>
+
+  <!-- JavaScript -->
+  <script src="script.js" defer></script>
+  <script src="shared/site.js" defer></script>
 </head>
 
-<body>
-  <nav>
-    <h1>我的網站</h1>
-  </nav>
+<body class="gh-home-body">
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+
+  <header class="header">
+
+    <nav class="navbar" aria-label="Main navigation">
+
+      <!-- LOGO -->
+      <a href="#about" class="logo" data-gh-en="Elly Wah’s Portfolio" data-gh-zh="華蘊涵的作品集">
+        Elly Wah’s Portfolio
+      </a>
+
+      <!-- MOBILE MENU -->
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        ☰
+      </button>
+
+      <!-- NAVIGATION -->
+      <ul class="nav-links" id="nav-links">
+
+        <li>
+          <a href="#about" class="active" data-i18n="navAbout">
+            About Me
+          </a>
+        </li>
+
+        <li>
+          <a href="#experience" data-i18n="navExperience">
+            Experience
+          </a>
+        </li>
+
+        <li>
+          <a href="#projects" data-i18n="navProjects">
+            Side Projects
+          </a>
+        </li>
+
+        <li>
+          <a href="#contact" data-i18n="navContact">
+            Contact
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- LANGUAGE SWITCH -->
+      <div class="language-switch">
+
+        <button
+          type="button"
+          class="lang-btn active"
+          data-lang="en"
+        >
+          ENG
+        </button>
+
+        <button
+          type="button"
+          class="lang-btn"
+          data-lang="zh"
+        >
+          中文
+        </button>
+
+      </div>
+
+    </nav>
+
+  </header>
+
 
   <main>
-    <form id="register-form" class="register-form">
-      <h2>建立帳號</h2>
 
-      <!-- 錯誤訊息 -->
-      <div id="error-message" class="error-message"></div>
+    <!-- =========================
+         ABOUT ME / HERO
+    ========================== -->
 
-      <!-- 成功訊息 -->
-      <div id="success-message" class="success-message"></div>
+    <section class="hero" id="about">
 
-      <fieldset>
-        <legend>基本資料</legend>
+      <!-- LEFT COLUMN -->
+      <div class="hero-left">
 
-        <div class="form-group">
-          <label for="username">使用者名稱 *</label>
-          <input type="text" id="username" name="username" required>
+        <!-- PROFILE PHOTO -->
+        <div class="profile-photo hero-portrait">
+          <img src="asset/hero-tie.webp" alt="Portrait of Elly Wah 華蘊涵" loading="eager">
         </div>
 
-        <div class="form-group">
-          <label for="email">電子郵件 *</label>
-          <input type="email" id="email" name="email" required>
-        </div>
+        <!-- DOWNLOAD RESUME -->
+        <a
+          href="asset/Elly-Wah-Resume.pdf"
+          class="resume-button"
+          download
+        >
+          <span data-i18n="resume">
+            Download Resume
+          </span>
 
-        <div class="form-group">
-          <label for="password">密碼 *</label>
-          <input type="password" id="password" name="password" required>
-          <div class="strength-indicator" id="strength-indicator"></div>
-        </div>
+          <span class="download-icon" aria-hidden="true">
+            ↓
+          </span>
+        </a>
 
-        <div class="form-group">
-          <label for="confirm-password">確認密碼 *</label>
-          <input type="password" id="confirm-password" name="confirm-password" required>
-        </div>
+      </div>
 
-        <div class="form-group">
-          <label for="birthday">生日</label>
-          <input type="date" id="birthday" name="birthday">
-        </div>
 
-        <div class="form-group">
-          <label>性別</label>
-          <div class="radio-group">
-            <label><input type="radio" name="gender" value="male"> 男性</label>
-            <label><input type="radio" name="gender" value="female"> 女性</label>
-            <label><input type="radio" name="gender" value="other"> 其他</label>
+      <!-- RIGHT COLUMN -->
+      <div class="hero-right">
+
+        <p class="eyebrow" data-gh-en="PRODUCT · RESEARCH · AI" data-gh-zh="產品 · 研究 · AI">
+          PRODUCT · RESEARCH · AI
+        </p>
+
+        <h1 data-i18n="heroTitle">
+          Hi, I’m Elly Wah.
+        </h1>
+
+        <!-- MAIN DESCRIPTION -->
+        <p
+          class="hero-description"
+          data-i18n="heroDescription"
+        >
+          I’m an aspiring Product Manager with a multidisciplinary
+          academic background, exploring how research, design,
+          and emerging technology can solve real-world problems.
+        </p>
+
+        <!-- SECONDARY DESCRIPTION -->
+        <p
+          class="hero-subdescription"
+          data-i18n="heroSubdescription"
+        >
+          I enjoy connecting ideas across disciplines and turning
+          creative concepts into meaningful solutions. I’m continuously
+          developing my skills in product thinking and design,
+          with the goal of creating thoughtful, accessible,
+          and user-centered experiences.
+        </p>
+
+      </div>
+
+
+      <!-- =========================
+           INFORMATION GRID
+           3 COLUMNS × 2 ROWS
+      ========================== -->
+
+      <div class="info-grid">
+
+        <!-- EDUCATION -->
+        <div class="info-item">
+
+          <h3 data-i18n="educationLabel">
+            EDUCATION
+          </h3>
+
+          <div class="info-text">
+
+            <span data-i18n="university">
+              National Taiwan University
+            </span>
+
+            <span data-i18n="degreeChinese">
+              · Chinese Literature B.A. 2026
+            </span>
+
+            <span data-i18n="degreeSociology">
+              · Sociology B.A. 2026
+            </span>
+
           </div>
+
         </div>
 
-        <div class="form-group">
-          <label>興趣</label>
-          <div class="checkbox-group">
-            <label><input type="checkbox" name="interests" value="coding"> 程式設計</label>
-            <label><input type="checkbox" name="interests" value="web"> 網頁設計</label>
-            <label><input type="checkbox" name="interests" value="ai"> 人工智慧</label>
-            <label><input type="checkbox" name="interests" value="data"> 資料科學</label>
+
+        <!-- PROFESSIONAL EXPERIENCE -->
+        <div class="info-item">
+
+          <h3 data-i18n="experienceLabel">
+            PROFESSIONAL EXPERIENCE
+          </h3>
+
+          <div class="info-text">
+
+            <span data-i18n="experienceLine1">
+              · Product Strategy &amp; UX Research
+            </span>
+
+            <span data-i18n="experienceLine2">
+              · AI Innovation
+            </span>
+
+            <span data-i18n="experienceLine3">
+              · Workflow Automation
+            </span>
+
           </div>
+
         </div>
 
-        <div class="form-group">
-          <label for="bio">自我介紹</label>
-          <textarea id="bio" name="bio" rows="4"></textarea>
-        </div>
-      </fieldset>
 
-      <button type="submit" disabled>註冊</button>
-    </form>
+        <!-- INTERESTS -->
+        <div class="info-item">
+
+          <h3 data-i18n="interestsLabel">
+            INTERESTS
+          </h3>
+
+          <div class="info-text">
+
+            <span data-i18n="interestsLine1">
+              · Human-Centered Design
+            </span>
+
+            <span data-i18n="interestsLine2">
+              · Emerging Technology
+            </span>
+
+            <span data-i18n="interestsLine3">
+              · Social Innovation
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- LANGUAGES -->
+        <div class="info-item">
+
+          <h3 data-i18n="languagesLabel">
+            LANGUAGES
+          </h3>
+
+          <div class="info-text">
+
+            <span data-i18n="languageLine1">
+              · English
+            </span>
+
+            <span data-i18n="languageLine2">
+              · Mandarin
+            </span>
+
+            <span data-i18n="languageLine3">
+              · Malay
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- SKILLS -->
+        <div class="info-item">
+
+          <h3 data-i18n="skillsLabel">
+            SKILLS
+          </h3>
+
+          <div class="info-text">
+
+            <span data-i18n="skillsLine1">
+              · Figma · Adobe XD · Photoshop
+            </span>
+
+            <span data-i18n="skillsLine2">
+              · Illustrator · HTML · CSS
+            </span>
+
+            <span data-i18n="skillsLine3">
+              · JavaScript · R Studio · Python
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- CERTIFICATIONS -->
+        <div class="info-item">
+
+          <h3 data-i18n="certificationsLabel">
+            CERTIFICATIONS
+          </h3>
+
+          <div class="info-text">
+
+            <span data-i18n="certificateLine1">
+              · Google UX Design Professional Certificate
+            </span>
+
+            <span data-i18n="certificateLine2">
+              · Microsoft UX Design Professional Certificate
+            </span>
+
+            <span data-i18n="certificateLine3">
+              · IBM User Interfaces and Experiences Design
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Scroll cue (shared/site.js scrolls to the next section) -->
+      <button type="button" class="gh-cue" aria-label="Scroll to experience">
+        <span data-gh-en="Scroll" data-gh-zh="往下看">Scroll</span>
+        <i aria-hidden="true">↓</i>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         EXPERIENCE SECTION
+    ========================== -->
+    <section class="experience-section" id="experience">
+      <div class="experience-container">
+        <!-- =========================
+             CAREER GROWTH OVERVIEW
+             HORIZONTAL CURVE
+        ========================== -->
+
+        <div class="career-overview">
+
+          <!-- OVERVIEW HEADING -->
+          <div class="career-overview-heading">
+
+            <p class="section-eyebrow" data-i18n="overviewEyebrow">
+              CAREER OVERVIEW
+            </p>
+
+            <h3 data-i18n="overviewTitle">
+              Exploring Across Disciplines
+            </h3>
+
+            <p data-i18n="overviewDescription">
+              A visual overview of how my experiences
+              connect research, strategy, design,
+              AI innovation, and human-computer interaction.
+            </p>
+
+          </div>
+
+
+          <!-- HORIZONTAL SCROLL AREA -->
+          <div
+            class="journey-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Career growth overview"
+            data-i18n-aria-label="overviewAriaLabel"
+          >
+
+            <div class="journey-track">
+
+              <!-- SVG BACKGROUND -->
+              <svg
+                class="journey-svg"
+                viewBox="0 0 1000 390"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+
+                <!-- GUIDE LINES -->
+                <line
+                  x1="0" y1="100"
+                  x2="1000" y2="100"
+                  class="journey-guide"
+                />
+
+                <line
+                  x1="0" y1="205"
+                  x2="1000" y2="205"
+                  class="journey-guide"
+                />
+
+                <line
+                  x1="0" y1="300"
+                  x2="1000" y2="300"
+                  class="journey-guide"
+                />
+
+
+                <!-- MAIN GROWTH CURVE -->
+                <path
+                  class="journey-path"
+                  d="
+                    M 90 300
+                    L 250 300
+                    C 315 300, 315 205, 380 205
+                    L 650 205
+                    C 735 205, 735 100, 815 100
+                    L 940 100
+                  "
+                />
+
+              </svg>
+
+
+              <!-- CATEGORY LABELS -->
+
+              <div
+                class="journey-category category-1"
+                data-i18n="journeyCategory1"
+              >
+                HCI &amp; INNOVATION
+              </div>
+
+              <div
+                class="journey-category category-2"
+                data-i18n="journeyCategory2"
+              >
+                DESIGN &amp; AI
+              </div>
+
+              <div
+                class="journey-category category-3"
+                data-i18n="journeyCategory3"
+              >
+                RESEARCH &amp; STRATEGY
+              </div>
+
+
+              <!-- =========================
+                   POINT 1: FTNN
+              ========================== -->
+
+              <div class="journey-point point-1">
+
+                <span class="journey-dot"></span>
+
+                <div class="journey-point-content below">
+
+                  <h3 data-i18n="ftnnJourneyTitle">
+                    Journalism
+                  </h3>
+
+                  <p data-gh-en="FTNN Media" data-gh-zh="FTNN 新聞網">
+                    FTNN Media
+                  </p>
+
+                  <span class="journey-year">
+                    2023
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- =========================
+                   POINT 2: FUBON
+                   RESEARCH & STRATEGY
+              ========================== -->
+
+              <div
+                class="journey-point point-2"
+                data-company="fubon"
+              >
+
+                <span class="journey-dot"></span>
+
+                <div class="journey-point-content below">
+
+                  <h3 data-i18n="fubonResearch">
+                    Research &amp; Strategy
+                  </h3>
+
+                  <p data-gh-en="Fubon Financial Holdings" data-gh-zh="富邦金控">
+                    Fubon Financial Holdings
+                  </p>
+
+                  <span class="journey-year">
+                    2025
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- =========================
+                   POINT 3: FUBON
+                   DESIGN & AI INNOVATION
+              ========================== -->
+
+              <div
+                class="journey-point point-3"
+                data-company="fubon"
+              >
+
+                <span class="journey-dot"></span>
+
+                <div class="journey-point-content above">
+
+                  <h3 data-i18n="fubonDesign">
+                    Design &amp; AI Innovation
+                  </h3>
+
+                  <p data-gh-en="Fubon Financial Holdings" data-gh-zh="富邦金控">
+                    Fubon Financial Holdings
+                  </p>
+
+                  <span class="journey-year">
+                    2025
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- =========================
+                   POINT 4: HACKATHON
+              ========================== -->
+
+              <div class="journey-point point-4">
+
+                <span class="journey-dot"></span>
+
+                <div class="journey-point-content below">
+
+                  <h3 data-i18n="hackathonJourneyTitle">
+                    Social Innovation
+                  </h3>
+
+                  <p data-i18n="hackathonJourneyOrg">
+                    Smart Innovation Hackathon
+                  </p>
+
+                  <span
+                    class="journey-highlight"
+                    data-i18n="hackathonJourneyAward"
+                  >
+                    1st Place · 2025
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- =========================
+                   POINT 5: WORDUP
+              ========================== -->
+
+              <div class="journey-point point-5">
+
+                <span class="journey-dot"></span>
+
+                <div class="journey-point-content below">
+
+                  <h3 data-i18n="wordupJourneyTitle">
+                    Quality Assurance
+                  </h3>
+
+                  <p>
+                    WordUp
+                  </p>
+
+                  <span class="journey-year">
+                    2026
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- =========================
+                   POINT 6: HCI 2026
+              ========================== -->
+
+              <div class="journey-point point-6">
+
+                <span class="journey-dot"></span>
+
+                <div class="journey-point-content above">
+
+                  <h3>
+                    HCI International 2026
+                  </h3>
+
+                  <p>
+                    Memory Trails
+                  </p>
+
+                  <span
+                    class="journey-highlight"
+                    data-i18n="hciJourneyShowcase"
+                  >
+                    Project Showcase · 2026
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- POINT 7: MONTESSORI EDTECH EXPLORATION -->
+              <div class="journey-point point-7">
+                <span class="journey-dot final-dot"></span>
+                <div class="journey-point-content below">
+                  <h3 data-i18n="edtechJourneyTitle">EdTech Exploration</h3>
+                  <p data-i18n="edtechJourneyOrg">Montessori Preschool · Malaysia</p>
+                  <span class="journey-highlight" data-i18n="edtechJourneyFocus">HCI · Interactive Learning</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <p class="overview-note" data-i18n="overviewNote">
+            Each point represents an area of experience,
+            not a separate position. Fubon appears twice
+            to reflect both research and design/AI work.
+          </p>
+
+        </div>
+
+        <!-- SECTION TITLE -->
+        <div class="experience-heading">
+
+          <p class="section-eyebrow" data-gh-en="MY JOURNEY" data-gh-zh="我的歷程">
+            MY JOURNEY
+          </p>
+
+          <h2>
+            <span data-i18n="workTitle1">
+              My Work
+            </span>
+
+            <span class="blue-text" data-i18n="workTitle2">
+              Experience
+            </span>
+          </h2>
+
+          <p class="experience-intro" data-i18n="workIntro">
+            Exploring the intersection of technology,
+            design, and human-centered problem solving
+            through hands-on experiences.
+          </p>
+
+        </div>
+
+        <!-- =========================
+             VERTICAL WORK TIMELINE
+             ORIGINAL SECTION
+        ========================== -->
+
+        <div class="work-timeline">
+
+          <!-- SUMMER WORK & TRAVEL USA: JUNE–SEPTEMBER 2026 -->
+          <article class="timeline-item">
+            <div class="timeline-left">
+              <h3 data-i18n="watEmployer">Summer Work &amp; Travel USA</h3>
+              <p class="timeline-date" data-i18n="watDates">June – September 2026</p>
+              <p class="timeline-location" data-i18n="watLocation">York Beach, Maine, USA</p>
+            </div>
+            <div class="timeline-marker"><span class="timeline-dot"></span></div>
+            <div class="timeline-right">
+              <h3 data-i18n="watRole">Hospitality &amp; Customer Service</h3>
+              <p data-i18n="watDescription">Worked in a fast-paced, multicultural environment, developing cross-cultural communication, adaptability, teamwork, and customer-facing problem-solving skills.</p>
+            </div>
+          </article>
+
+          <!-- EXPERIENCE 1: WORDUP -->
+          <article class="timeline-item">
+
+            <div class="timeline-left">
+
+              <h3 data-gh-en="WordUp Co., Ltd." data-gh-zh="WordUp 股份有限公司">
+                WordUp Co., Ltd.
+              </h3>
+
+              <p class="timeline-date" data-gh-en="March – June 2026" data-gh-zh="2026 年 3 月 – 6 月">
+                March  – June 2026
+              </p>
+
+            </div>
+
+            <div class="timeline-marker">
+              <span class="timeline-dot"></span>
+            </div>
+
+            <div class="timeline-right">
+
+              <h3 data-i18n="wordupRole">
+                Quality Assurance
+              </h3>
+
+              <p data-i18n="wordupDescription">
+                Ensuring product quality and user
+                experience consistency across
+                features and releases.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- EXPERIENCE 2: FUBON -->
+          <article class="timeline-item">
+
+            <div class="timeline-left">
+
+              <h3 data-gh-en="Fubon Financial Holdings Co., Ltd." data-gh-zh="富邦金融控股股份有限公司">
+                Fubon Financial Holdings Co., Ltd.
+              </h3>
+
+              <p class="timeline-date" data-gh-en="July 2025 – January 2026" data-gh-zh="2025 年 7 月 – 2026 年 1 月">
+                July 2025 – January 2026
+              </p>
+
+            </div>
+
+            <div class="timeline-marker">
+              <span class="timeline-dot"></span>
+            </div>
+
+            <div class="timeline-right">
+
+              <h3 data-i18n="fubonRole">
+                Digital Experience (UX) Planning Intern
+              </h3>
+
+              <p data-i18n="fubonDescription">
+                Designed internal digital experiences, explored AI-driven
+                solutions, and developed workflow automation systems.
+                Combined user research and design thinking to improve
+                usability and operational efficiency.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- EXPERIENCE 3: FTNN -->
+          <article class="timeline-item">
+
+            <div class="timeline-left">
+
+              <h3 data-gh-en="FTNN Media Co., Ltd." data-gh-zh="FTNN 新聞網">
+                FTNN Media Co., Ltd.
+              </h3>
+
+              <p class="timeline-date" data-gh-en="June 2023 – January 2025" data-gh-zh="2023 年 6 月 – 2025 年 1 月">
+                June 2023 – January 2025
+              </p>
+
+            </div>
+
+            <div class="timeline-marker">
+              <span class="timeline-dot"></span>
+            </div>
+
+            <div class="timeline-right">
+
+              <h3 data-i18n="ftnnRole">
+                Intern Journalist
+              </h3>
+
+              <p data-i18n="ftnnDescription">
+                Conducted data collection, interviews,
+                analysis, and reporting. Developed
+                strong skills in research synthesis
+                and clear written communication.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+
+
+<!-- =====================================
+     ACHIEVEMENT CARDS
+===================================== -->
+
+<div class="achievement-grid">
+
+  <!-- =====================================
+       CARD 1: SAFE FRIEND / HACKATHON
+  ===================================== -->
+
+  <a
+    href="./projects/safefriend/safefriend.html"
+    class="achievement-card"
+    aria-label="View Safe Friend case study"
+  >
+
+    <div class="achievement-top">
+
+      <span class="achievement-year">
+        2025
+      </span>
+
+      <span
+        class="achievement-tag"
+        data-i18n="hackathonTag"
+      >
+        1ST PLACE
+      </span>
+
+    </div>
+
+
+    <div class="achievement-body">
+
+      <h3 data-i18n="hackathonTitle">
+        Sustainable Smart Innovation Hackathon
+      </h3>
+
+      <p
+        class="achievement-subtitle"
+        data-i18n="hackathonSubtitle"
+      >
+        Safe Friend - Accessible AI Companion for People with Down Syndrome
+      </p>
+
+      <p
+        class="achievement-description"
+        data-i18n="hackathonDescription"
+      >
+        Awarded first place with Safe Friend, an AI-powered digital companion designed to help people 
+        with Down syndrome navigate information overload, better understand everyday news, 
+        and recognize potential online scams.
+      </p>
+
+    </div>
+
+
+    <div class="achievement-footer">
+
+      <span data-i18n="hackathonFooter">
+        Social Innovation · Accessibility · AI
+      </span>
+
+      <span aria-hidden="true">
+        ↗
+      </span>
+
+    </div>
+
+  </a>
+  <!-- END CARD 1 -->
+
+
+  <!-- =====================================
+       CARD 2: MEMORY TRAILS / HCI 2026
+  ===================================== -->
+
+  <a
+    href="./projects/memorytrails/memory-trails.html"
+    class="achievement-card"
+    aria-label="View Memory Trails case study"
+  >
+
+    <div class="achievement-top">
+
+      <span class="achievement-year">
+        2026
+      </span>
+
+      <span
+        class="achievement-tag"
+        data-i18n="hciTag"
+      >
+        PROJECT SHOWCASE
+      </span>
+
+    </div>
+
+
+    <div class="achievement-body">
+
+      <h3 data-i18n="hciTitle">
+        HCI International 2026
+      </h3>
+
+      <p class="achievement-subtitle">
+        Memory Trails
+      </p>
+
+      <p
+        class="achievement-description"
+        data-i18n="hciDescription"
+      >
+        Showcased Memory Trails, a human-centered
+        design project exploring cultural heritage
+        and interactive tourism experiences in
+        Melaka, Malaysia.
+      </p>
+
+    </div>
+
+
+    <div class="achievement-footer">
+
+      <span data-i18n="hciFooter">
+        HCI · Cultural Heritage · UX Design
+      </span>
+
+      <span aria-hidden="true">
+        ↗
+      </span>
+
+    </div>
+
+  </a>
+  <!-- END CARD 2 -->
+
+</div>
+<!-- END ACHIEVEMENT GRID -->
+
+      </div>
+    </section>
+    <!-- END EXPERIENCE SECTION -->
+
+
+    <!-- =========================
+         SIDE PROJECTS SECTION
+    ========================== -->
+
+       <section class="content-section side-projects-section" id="projects">
+
+  <div class="sp-heading">
+
+    <p
+      class="sp-section-eyebrow"
+      data-sp-en="SELECTED PROJECTS"
+      data-sp-zh="精選專案"
+    >
+      SELECTED PROJECTS
+    </p>
+
+    <h2 data-i18n="navProjects">
+      Side Projects
+    </h2>
+
+    <p
+      class="sp-section-intro"
+      data-sp-en="A collection of product concepts, UX design, automation and personal explorations."
+      data-sp-zh="收錄產品概念、UX 設計、自動化流程與個人探索等作品。"
+    >
+      A collection of product concepts, UX design,
+      automation and personal explorations.
+    </p>
+
+  </div>
+
+  <div class="section-divider"></div>
+
+
+  <!-- CATEGORY FILTERS -->
+  <div
+    class="sp-filters"
+    role="group"
+    aria-label="Filter side projects"
+  >
+
+    <button
+      type="button"
+      class="sp-filter is-active"
+      data-filter="all"
+      aria-pressed="true"
+      data-sp-en="All (10)"
+      data-sp-zh="全部（10）"
+    >
+      All (10)
+    </button>
+
+    <button
+      type="button"
+      class="sp-filter"
+      data-filter="ux"
+      aria-pressed="false"
+      data-sp-en="Product & UX (4)"
+      data-sp-zh="產品與 UX（4）"
+    >
+      Product & UX (4)
+    </button>
+
+    <button
+      type="button"
+      class="sp-filter"
+      data-filter="automation"
+      aria-pressed="false"
+      data-sp-en="Automation (1)"
+      data-sp-zh="自動化（1）"
+    >
+      Automation (1)
+    </button>
+
+    <button
+      type="button"
+      class="sp-filter"
+      data-filter="hci"
+      aria-pressed="false"
+      data-sp-en="HCI & EdTech (2)"
+      data-sp-zh="HCI 與教育科技（2）"
+    >
+      HCI & EdTech (2)
+    </button>
+
+    <button
+      type="button"
+      class="sp-filter"
+      data-filter="personal"
+      aria-pressed="false"
+      data-sp-en="Personal Experiments (3)"
+      data-sp-zh="個人實驗（3）"
+    >
+      Personal Experiments (3)
+    </button>
+
+  </div>
+
+
+  <!-- =====================================
+       TEN PROJECT CARDS
+  ===================================== -->
+
+  <div class="sp-grid">
+
+    <!-- 01. SAFE FRIEND -->
+    <a
+      class="sp-card"
+      href="./projects/safefriend/safefriend.html"
+      data-category="ux"
+    >
+
+      <div class="sp-card-art sp-art-safe-friend">
+
+        <span class="sp-art-number">01 / 10</span>
+
+        <span
+          class="sp-art-award"
+          data-sp-en="1st Place · 2025"
+          data-sp-zh="競賽第一名 · 2025"
+        >
+          1st Place · 2025
+        </span>
+
+        <img
+          src="./asset/safe-friend-cover.webp"
+          alt="Safe Friend AI companion app screens"
+          class="sp-art-image"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="sp-card-content">
+
+        <div class="sp-card-eyebrow">
+          <span
+            data-sp-en="ACCESSIBILITY & AI"
+            data-sp-zh="無障礙與人工智慧"
+          >
+            ACCESSIBILITY &amp; AI
+          </span>
+          <span class="sp-card-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <h3
+          data-sp-en="Safe Friend"
+          data-sp-zh="Safe Friend"
+        >
+          Safe Friend
+        </h3>
+
+        <p
+          data-sp-en="An AI companion helping people with Down syndrome read news and spot scams."
+          data-sp-zh="協助唐氏症者讀懂新聞、辨識詐騙的 AI 陪伴工具。"
+        >
+          An AI companion helping people with Down syndrome read news and spot scams.
+        </p>
+
+        <span
+          class="sp-card-action"
+          data-sp-en="View case study"
+          data-sp-zh="查看專案介紹"
+        >
+          View case study
+        </span>
+
+      </div>
+    </a>
+
+
+    <!-- 02. MEMORY TRAILS -->
+    <a
+      class="sp-card"
+      href="./projects/memorytrails/memory-trails.html"
+      data-category="hci"
+    >
+
+      <div class="sp-card-art sp-art-memory-trails">
+
+        <span class="sp-art-number">02 / 10</span>
+
+        <span
+          class="sp-art-award"
+          data-sp-en="HCI International 2026"
+          data-sp-zh="HCI International 2026"
+        >
+          HCI International 2026
+        </span>
+
+        <img
+          src="./asset/memory-trails-cover.webp"
+          alt="Memory Trails cultural exploration app screens"
+          class="sp-art-image"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="sp-card-content">
+
+        <div class="sp-card-eyebrow">
+          <span
+            data-sp-en="HCI & CULTURAL HERITAGE"
+            data-sp-zh="人機互動與文化保存"
+          >
+            HCI &amp; CULTURAL HERITAGE
+          </span>
+          <span class="sp-card-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <h3
+          data-sp-en="Memory Trails"
+          data-sp-zh="Memory Trails"
+        >
+          Memory Trails
+        </h3>
+
+        <p
+          data-sp-en="Rediscovering Melaka through interactive exploration and shared memories."
+          data-sp-zh="透過互動探索與共享記憶，重新發現馬六甲。"
+        >
+          Rediscovering Melaka through interactive exploration and shared memories.
+        </p>
+
+        <span
+          class="sp-card-action"
+          data-sp-en="View case study"
+          data-sp-zh="查看專案介紹"
+        >
+          View case study
+        </span>
+
+      </div>
+    </a>
+
+
+    <!-- 03. DUOLINGO SENIOR -->
+    <a
+      class="sp-card"
+      href="./projects/duolingo-senior/duolingo-senior.html"
+      data-category="ux"
+    >
+
+      
+      <div class="sp-card-art sp-art-duolingo-senior">
+
+        <span class="sp-art-number">03 / 10</span>
+
+        <img
+          src="./asset/duolingo-senior-cover.png"
+          alt="Duolingo Senior family learning interface mockup"
+          class="sp-art-image"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="sp-card-content">
+
+        <div class="sp-card-eyebrow">
+          <span
+            data-sp-en="PRODUCT & UX DESIGN"
+            data-sp-zh="產品與 UX 設計"
+          >
+            PRODUCT &amp; UX DESIGN
+          </span>
+          <span class="sp-card-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <h3
+          data-sp-en="Duolingo Senior"
+          data-sp-zh="Duolingo Senior"
+        >
+          Duolingo Senior
+        </h3>
+
+        <p
+          data-sp-en="An accessible language-learning concept for older adults."
+          data-sp-zh="為高齡者設計、更友善易用的語言學習概念。"
+        >
+          An accessible language-learning concept for older adults.
+        </p>
+
+        <span
+          class="sp-card-action"
+          data-sp-en="View case study"
+          data-sp-zh="查看專案介紹"
+        >
+          View case study
+        </span>
+
+      </div>
+    </a>
+
+
+    <!-- 04. PARTNERSHIP APPLICATION AUTOMATION -->
+    <a
+      class="sp-card"
+      href="./projects/partnership-automation/partnership-automation.html"
+      data-category="automation"
+    >
+
+      
+    <div class="sp-card-art sp-art-partnership-automation">
+
+      <span class="sp-art-number">04 / 10</span>
+
+      <img
+        src="./asset/pa-cover.webp"
+        alt="Partnership Application Automation workflow dashboard mockup"
+        class="sp-art-image"
+        loading="lazy"
+      >
+
+</div>
+
+
+      <div class="sp-card-content">
+
+        <div class="sp-card-eyebrow">
+          <span
+            data-sp-en="AUTOMATION & WORKFLOW"
+            data-sp-zh="自動化與工作流程"
+          >
+            AUTOMATION &amp; WORKFLOW
+          </span>
+          <span class="sp-card-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <h3
+          data-sp-en="Partnership Application Automation"
+          data-sp-zh="合作申請流程自動化"
+        >
+          Partnership Application Automation
+        </h3>
+
+        <p
+          data-sp-en="Organizing partnership requests through a clearer workflow."
+          data-sp-zh="以更清楚的流程管理合作申請與後續追蹤。"
+        >
+          Organizing partnership requests through a clearer workflow.
+        </p>
+
+        <span
+          class="sp-card-action"
+          data-sp-en="View case study"
+          data-sp-zh="查看專案介紹"
+        >
+          View case study
+        </span>
+
+      </div>
+    </a>
+
+
+    <!-- 05. TAIPEI FINE ARTS MUSEUM -->
+    <a
+      class="sp-card"
+      href="./projects/taipei-arts-museum/taipei-arts-museum.html"
+      data-category="ux"
+    >
+
+      <div class="sp-card-art sp-art-taipei-arts-museum">
+
+        <span class="sp-art-number">05 / 10</span>
+
+        <img
+          src="./asset/tfam-cover.jpg"
+          alt="Taipei Arts Museum guide project cover"
+          class="sp-art-image"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="sp-card-content">
+
+        <div class="sp-card-eyebrow">
+          <span
+            data-sp-en="PRODUCT & UX DESIGN"
+            data-sp-zh="產品與 UX 設計"
+          >
+            PRODUCT &amp; UX DESIGN
+          </span>
+          <span class="sp-card-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <h3
+          data-sp-en="Taipei Fine Arts Museum Guide"
+          data-sp-zh="臺北市立美術館導覽 App"
+        >
+          Taipei Fine Arts Museum Guide
+        </h3>
+
+        <p
+          data-sp-en="Helping visitors discover exhibitions and navigate the museum."
+          data-sp-zh="協助觀眾探索展覽、理解資訊與安排參觀動線。"
+        >
+          Helping visitors discover exhibitions and navigate the museum.
+        </p>
+
+        <span
+          class="sp-card-action"
+          data-sp-en="View case study"
+          data-sp-zh="查看專案介紹"
+        >
+          View case study
+        </span>
+
+      </div>
+    </a>
+
+
+    <!-- 06. PEACH AVIATION -->
+    <a
+      class="sp-card"
+      href="./projects/peach-aviation/peach-aviation.html"
+      data-category="ux"
+    >
+
+      
+      <div class="sp-card-art sp-art-peach-aviation">
+
+        <span class="sp-art-number">06 / 10</span>
+
+        <img
+          src="./asset/peach-aviation-cover.jpg"
+          alt="Peach Aviation App Redesign mockup"
+          class="sp-art-image"
+          loading="lazy"
+        >
+
+      </div>
+
+
+      <div class="sp-card-content">
+
+        <div class="sp-card-eyebrow">
+          <span
+            data-sp-en="PRODUCT & UX DESIGN"
+            data-sp-zh="產品與 UX 設計"
+          >
+            PRODUCT &amp; UX DESIGN
+          </span>
+          <span class="sp-card-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <h3
+          data-sp-en="Peach Aviation App Redesign"
+          data-sp-zh="樂桃航空 App 改版"
+        >
+          Peach Aviation App Redesign
+        </h3>
+
+        <p
+          data-sp-en="Rethinking mobile flight search and booking interactions."
+          data-sp-zh="重新思考手機查詢航班與訂票體驗。"
+        >
+          Rethinking mobile flight search and booking interactions.
+        </p>
+
+        <span
+          class="sp-card-action"
+          data-sp-en="View case study"
+          data-sp-zh="查看專案介紹"
+        >
+          View case study
+        </span>
+
+      </div>
+    </a>
+
+
+    <!-- 07. ANGER MAP -->
+    <a
+      class="sp-card is-coming-soon"
+      href="./projects/anger-map/anger-map.html"
+      aria-disabled="true"
+      tabindex="-1"
+      data-category="personal"
+    >
+
+      <div class="sp-coming" aria-hidden="true">
+        <span class="sp-coming-pill" data-sp-en="Coming Soon" data-sp-zh="製作中 · 即將推出">Coming Soon</span>
+      </div>
+      <div class="sp-card-art sp-art-anger-map">
+        <span class="sp-art-number">07 / 10</span>
+        <img
+          src="./asset/anger-map-cover.webp"
+          alt="Anger Map emotion map placeholder cover"
+          class="sp-art-image"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="sp-card-content">
+
+        <div class="sp-card-eyebrow">
+          <span
+            data-sp-en="PERSONAL EXPERIMENT"
+            data-sp-zh="個人實驗"
+          >
+            PERSONAL EXPERIMENT
+          </span>
+          <span class="sp-card-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <h3
+          data-sp-en="Anger Map"
+          data-sp-zh="生氣地圖"
+        >
+          Anger Map
+        </h3>
+
+        <p
+          data-sp-en="An exploratory map of emotions, moments and locations."
+          data-sp-zh="以地圖探索情緒事件、記憶與地點的關係。"
+        >
+          An exploratory map of emotions, moments and locations.
+        </p>
+
+        <span
+          class="sp-card-action"
+          data-sp-en="View case study"
+          data-sp-zh="查看專案介紹"
+        >
+          View case study
+        </span>
+
+      </div>
+    </a>
+
+
+    <!-- 08. MONTESSORI EDTECH -->
+    <a
+      class="sp-card is-coming-soon"
+      href="./projects/edtech/edtech.html"
+      aria-disabled="true"
+      tabindex="-1"
+      data-category="hci"
+    >
+
+      <div class="sp-coming" aria-hidden="true">
+        <span class="sp-coming-pill" data-sp-en="Coming Soon" data-sp-zh="製作中 · 即將推出">Coming Soon</span>
+      </div>
+      <div class="sp-card-art sp-art-edtech">
+        <span class="sp-art-number">08 / 10</span>
+        <img
+          src="./asset/edtech-cover.webp"
+          alt="Montessori EdTech placeholder cover"
+          class="sp-art-image"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="sp-card-content">
+
+        <div class="sp-card-eyebrow">
+          <span
+            data-sp-en="HCI & EDTECH"
+            data-sp-zh="人機互動與教育科技"
+          >
+            HCI &amp; EDTECH
+          </span>
+          <span class="sp-card-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <h3
+          data-sp-en="Montessori EdTech Exploration"
+          data-sp-zh="蒙特梭利教育科技探索"
+        >
+          Montessori EdTech Exploration
+        </h3>
+
+        <p
+          data-sp-en="Investigating safe, interactive learning in an early-childhood setting."
+          data-sp-zh="探索幼兒教育情境中的安全互動與教育科技。"
+        >
+          Investigating safe, interactive learning in an
+          early-childhood setting.
+        </p>
+
+        <span
+          class="sp-card-action"
+          data-sp-en="View case study"
+          data-sp-zh="查看專案介紹"
+        >
+          View case study
+        </span>
+
+      </div>
+    </a>
+
+
+    <!-- 09. SELF-REWARD -->
+    <a
+      class="sp-card is-coming-soon"
+      href="./projects/self-reward/self-reward.html"
+      aria-disabled="true"
+      tabindex="-1"
+      data-category="personal"
+    >
+
+      <div class="sp-coming" aria-hidden="true">
+        <span class="sp-coming-pill" data-sp-en="Coming Soon" data-sp-zh="製作中 · 即將推出">Coming Soon</span>
+      </div>
+      <div class="sp-card-art sp-art-self-reward">
+        <span class="sp-art-number">09 / 10</span>
+        <img
+          src="./asset/self-reward-cover.webp"
+          alt="Self-Reward placeholder cover"
+          class="sp-art-image"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="sp-card-content">
+
+        <div class="sp-card-eyebrow">
+          <span
+            data-sp-en="PERSONAL EXPERIMENT"
+            data-sp-zh="個人實驗"
+          >
+            PERSONAL EXPERIMENT
+          </span>
+          <span class="sp-card-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <h3
+          data-sp-en="Self-Reward"
+          data-sp-zh="自我獎勵"
+        >
+          Self-Reward
+        </h3>
+
+        <p
+          data-sp-en="Exploring the relationship between daily motivation and small rewards."
+          data-sp-zh="探索日常動機、小目標與自我獎勵的關係。"
+        >
+          Exploring the relationship between daily
+          motivation and small rewards.
+        </p>
+
+        <span
+          class="sp-card-action"
+          data-sp-en="View case study"
+          data-sp-zh="查看專案介紹"
+        >
+          View case study
+        </span>
+
+      </div>
+    </a>
+
+    <!-- 10. BEEP MEMO (coming soon — remove "is-coming-soon", aria-disabled, tabindex and the .sp-coming block when it launches) -->
+    <a
+      class="sp-card is-coming-soon"
+      href="./projects/beep-memo/beep-memo.html"
+      data-category="personal"
+      aria-disabled="true"
+      tabindex="-1"
+    >
+
+      <div class="sp-coming" aria-hidden="true">
+        <span class="sp-coming-pill" data-sp-en="Coming Soon" data-sp-zh="製作中 · 即將推出">Coming Soon</span>
+      </div>
+      <div class="sp-card-art sp-art-beep-memo">
+        <span class="sp-art-number">10 / 10</span>
+        <img
+          src="./asset/beep-memo-cover.webp"
+          alt="Beep Memo pager reminder placeholder cover"
+          class="sp-art-image"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="sp-card-content">
+
+        <div class="sp-card-eyebrow">
+          <span
+            data-sp-en="PERSONAL EXPERIMENT"
+            data-sp-zh="個人實驗"
+          >
+            PERSONAL EXPERIMENT
+          </span>
+          <span class="sp-card-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <h3
+          data-sp-en="Beep Memo"
+          data-sp-zh="Beep Memo"
+        >
+          Beep Memo
+        </h3>
+
+        <p
+          data-sp-en="A pager-inspired reminder gadget for small daily to-dos."
+          data-sp-zh="以 BB Call 呼叫器為靈感、提醒日常小事的小工具。"
+        >
+          A pager-inspired reminder gadget for small daily to-dos.
+        </p>
+
+        <span
+          class="sp-card-action"
+          data-sp-en="View case study"
+          data-sp-zh="查看專案介紹"
+        >
+          View case study
+        </span>
+
+      </div>
+    </a>
+
+  </div>
+
+
+
+    </section>
+
+    
+<!-- =====================================
+     CONTACT SECTION
+===================================== -->
+
+<section class="content-section contact-section" id="contact">
+
+  <div class="contact-container">
+
+    <p class="contact-eyebrow" data-i18n="contactEyebrow">
+      GET IN TOUCH
+    </p>
+
+    <div class="contact-layout">
+
+      <!-- LEFT: INTRODUCTION -->
+      <div class="contact-intro">
+
+        <h2>
+          <span data-i18n="contactTitle1">Let's</span>
+          <span class="contact-highlight" data-i18n="contactTitle2">
+            Connect.
+          </span>
+        </h2>
+
+        <p data-i18n="contactDescription">
+          I'm currently exploring the fields of product management, UX research, and human-centered technology. I'm always eager to learn, gain new experiences, and connect with people who share similar interests.
+        </p>
+
+        <span class="contact-availability">
+          <span class="availability-dot"></span>
+          <span data-i18n="contactAvailability">
+            Open to Product Management & UX Opportunities
+          </span>
+        </span>
+
+      </div>
+
+
+      <!-- RIGHT: CONTACT CTA LINKS -->
+      <div class="contact-links">
+
+        <!-- 01. EMAIL -->
+        <a
+          href="mailto:yh.wah2002@gmail.com"
+          class="contact-link"
+          aria-label="Send me an email"
+        >
+
+          <div class="contact-link-info">
+            <span class="contact-link-label">
+              EMAIL
+            </span>
+
+            <span class="contact-link-value">
+              yh.wah2002@gmail.com
+            </span>
+
+            <span class="contact-link-description"
+                  data-i18n="contactEmailDesc">
+              <!--補充資料-->
+            </span>
+          </div>
+
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+
+        </a>
+
+
+        <!-- 02. LINKEDIN -->
+        <a
+          href="https://www.linkedin.com/in/%E8%98%8A%E6%B6%B5-%E8%8F%AF-4b7a37275/"
+          class="contact-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit my LinkedIn profile"
+        >
+
+          <div class="contact-link-info">
+            <span class="contact-link-label">
+              LINKEDIN
+            </span>
+
+            <span class="contact-link-value"
+                  data-i18n="contactLinkedIn">
+              Connect with me on LinkedIn
+            </span>
+
+            <span class="contact-link-description"
+                  data-i18n="contactLinkedInDesc">
+              <!--補充資料-->
+            </span>
+          </div>
+
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+
+        </a>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- END CONTACT SECTION -->
+
   </main>
 
-     
-=<!-- 成功提示模態框 -->
-<div id="success-modal" class="modal-overlay">
-    <div class="modal-content">
-      <h2>✅ 註冊成功！</h2>
-      <p>歡迎加入我們的網站。</p>
-      <button id="close-success-btn">關閉</button>
-    </div>
-  </div>
-  
 
-  <footer>
-    <p>&copy; 2025 我的網站</p>
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <p data-gh-en="© 2026 Elly Wah. All rights reserved." data-gh-zh="© 2026 華蘊涵（Elly Wah）版權所有。">
+      © 2026 Elly Wah. All rights reserved.
+    </p>
+
   </footer>
 
-  <script src="script.js"></script>
 </body>
-
 </html>

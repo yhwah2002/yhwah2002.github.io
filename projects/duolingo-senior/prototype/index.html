@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duolingo Senior — Interactive Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./prototype.css">
+  <script src="./prototype.js" defer></script>
+</head>
+<body>
+
+<!-- ===== original illustrations (no third-party characters) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ph-park" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#CDEBFF"/>
+      <circle cx="330" cy="62" r="30" fill="#FFE27A"/>
+      <ellipse cx="90" cy="70" rx="46" ry="16" fill="#fff"/><ellipse cx="200" cy="48" rx="34" ry="12" fill="#fff"/>
+      <path d="M0 190 Q120 160 230 185 T400 175 V300 H0Z" fill="#8FD36A"/>
+      <path d="M0 225 Q150 200 400 220 V300 H0Z" fill="#6CBF45"/>
+      <rect x="54" y="110" width="14" height="90" rx="6" fill="#9A6B3F"/><circle cx="61" cy="104" r="40" fill="#4FAE3A"/><circle cx="36" cy="124" r="24" fill="#5DBE45"/>
+      <path d="M120 260 Q220 238 330 262" stroke="#E9D9B5" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <!-- kid -->
+      <circle cx="262" cy="150" r="20" fill="#F2C29E"/><path d="M242 146 Q262 118 283 146 Q272 136 262 138 Q250 136 242 146Z" fill="#5A3B2A"/>
+      <rect x="246" y="170" width="32" height="44" rx="12" fill="#FF8A3D"/><rect x="250" y="210" width="10" height="34" rx="5" fill="#3A5DAE"/><rect x="265" y="210" width="10" height="34" rx="5" fill="#3A5DAE"/>
+      <path d="M248 186 L222 210" stroke="#F2C29E" stroke-width="9" stroke-linecap="round"/>
+      <!-- dog -->
+      <path d="M222 210 Q190 214 170 222" stroke="#C0392B" stroke-width="3" fill="none"/>
+      <ellipse cx="138" cy="226" rx="38" ry="20" fill="#C98A4B"/><circle cx="168" cy="210" r="17" fill="#C98A4B"/>
+      <path d="M160 198 Q152 186 156 206Z" fill="#8E5A2B"/><ellipse cx="157" cy="200" rx="7" ry="12" fill="#8E5A2B"/>
+      <circle cx="172" cy="207" r="2.6" fill="#222"/><circle cx="183" cy="213" r="3.4" fill="#222"/>
+      <rect x="110" y="236" width="9" height="22" rx="4" fill="#B07436"/><rect x="152" y="236" width="9" height="22" rx="4" fill="#B07436"/>
+      <path d="M100 222 Q86 210 92 200" stroke="#C98A4B" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ph-baby" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#F6EFE6"/>
+      <rect x="0" y="0" width="400" height="150" fill="#EFE5D8"/>
+      <rect x="250" y="40" width="110" height="96" rx="6" fill="#B9D7E8"/><path d="M305 40 V136 M250 88 H360" stroke="#fff" stroke-width="5"/>
+      <rect x="30" y="94" width="80" height="56" rx="6" fill="#7A5638"/><circle cx="70" cy="80" r="22" fill="#5DAA52"/>
+      <ellipse cx="200" cy="250" rx="190" ry="40" fill="#E2D3C0"/>
+      <!-- dog -->
+      <ellipse cx="128" cy="214" rx="56" ry="30" fill="#B7793C"/><circle cx="112" cy="168" r="34" fill="#C4874A"/>
+      <ellipse cx="88" cy="160" rx="11" ry="20" fill="#8E5A2B"/><ellipse cx="136" cy="160" rx="11" ry="20" fill="#8E5A2B"/>
+      <circle cx="102" cy="164" r="4" fill="#222"/><circle cx="124" cy="164" r="4" fill="#222"/>
+      <ellipse cx="113" cy="182" rx="12" ry="8" fill="#E8C08E"/><circle cx="113" cy="179" r="4" fill="#222"/>
+      <circle cx="114" cy="196" r="13" fill="#D9F26A"/><path d="M103 192 Q114 200 125 192" stroke="#fff" stroke-width="2" fill="none"/>
+      <!-- baby -->
+      <ellipse cx="270" cy="222" rx="56" ry="26" fill="#DDE6EF"/>
+      <circle cx="240" cy="190" r="30" fill="#F6CFB0"/><path d="M214 182 Q240 150 266 182 Q252 170 240 172 Q226 170 214 182Z" fill="#C9A27A"/>
+      <circle cx="230" cy="190" r="3.6" fill="#333"/><circle cx="250" cy="190" r="3.6" fill="#333"/>
+      <path d="M230 202 Q240 212 250 202" stroke="#C0574B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <circle cx="222" cy="200" r="5" fill="#F7A9A0" opacity=".7"/><circle cx="258" cy="200" r="5" fill="#F7A9A0" opacity=".7"/>
+      <circle cx="318" cy="226" r="12" fill="#F6CFB0"/><circle cx="200" cy="232" r="11" fill="#F6CFB0"/>
+    </symbol>
+    <symbol id="ph-dinner" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#FFF1DE"/>
+      <circle cx="200" cy="40" r="60" fill="#FFD98A" opacity=".55"/>
+      <rect x="20" y="170" width="360" height="130" rx="10" fill="#C88B52"/><rect x="20" y="170" width="360" height="14" fill="#B57A44"/>
+      <g><ellipse cx="110" cy="210" rx="52" ry="20" fill="#fff"/><ellipse cx="110" cy="206" rx="34" ry="12" fill="#F28B50"/><circle cx="96" cy="202" r="6" fill="#7BC043"/><circle cx="122" cy="204" r="6" fill="#7BC043"/></g>
+      <g><ellipse cx="290" cy="210" rx="52" ry="20" fill="#fff"/><ellipse cx="290" cy="206" rx="34" ry="12" fill="#F7E07A"/><circle cx="290" cy="203" r="8" fill="#F2A33A"/></g>
+      <g><ellipse cx="200" cy="246" rx="60" ry="22" fill="#fff"/><ellipse cx="200" cy="242" rx="42" ry="14" fill="#9AD27C"/></g>
+      <rect x="186" y="120" width="28" height="60" rx="6" fill="#B6E3F5"/><rect x="190" y="132" width="20" height="44" rx="4" fill="#E95E5E" opacity=".8"/>
+      <circle cx="60" cy="120" r="26" fill="#F2C29E"/><path d="M34 116 Q60 84 86 116 Q70 100 60 102 Q46 100 34 116Z" fill="#DADADA"/>
+      <circle cx="340" cy="118" r="24" fill="#E8B48C"/><path d="M316 114 Q340 86 364 114 Q352 100 340 102 Q326 100 316 114Z" fill="#3B2A22"/>
+    </symbol>
+    <symbol id="cover-family" viewBox="0 0 800 220">
+      <rect width="800" height="220" fill="#2B70C9"/>
+      <circle cx="700" cy="40" r="90" fill="#3F82D6"/><circle cx="90" cy="200" r="110" fill="#3F82D6"/>
+      <g id="fam">
+        <g transform="translate(110 70)"><rect x="-38" y="70" width="76" height="90" rx="30" fill="#B58BDB"/><circle r="44" cy="34" fill="#E9A67C"/><path d="M-48 34 Q-50 -22 0 -16 Q50 -22 48 34 Q40 4 0 6 Q-40 4 -48 34Z" fill="#2F2A2A"/><circle cx="-14" cy="36" r="6" fill="#fff"/><circle cx="14" cy="36" r="6" fill="#fff"/><circle cx="-14" cy="37" r="3" fill="#222"/><circle cx="14" cy="37" r="3" fill="#222"/></g>
+        <g transform="translate(220 62)"><rect x="-40" y="78" width="80" height="90" rx="30" fill="#FFD34D"/><circle r="46" cy="40" fill="#F2B894"/><path d="M-46 36 Q-36 -16 0 -8 Q40 -16 46 30 Q30 10 0 12 Q-30 10 -46 36Z" fill="#3B2A22"/><circle cx="-15" cy="42" r="6" fill="#fff"/><circle cx="15" cy="42" r="6" fill="#fff"/><circle cx="-15" cy="43" r="3" fill="#222"/><circle cx="15" cy="43" r="3" fill="#222"/></g>
+        <g transform="translate(340 58)"><rect x="-40" y="82" width="80" height="90" rx="30" fill="#E2456F"/><circle r="46" cy="44" fill="#F4C3A3"/><path d="M-46 40 Q-40 -10 0 -6 Q42 -10 46 40 Q36 14 0 14 Q-36 14 -46 40Z" fill="#DCDCDC"/><circle cx="-16" cy="46" r="13" fill="none" stroke="#5DAA52" stroke-width="4"/><circle cx="16" cy="46" r="13" fill="none" stroke="#5DAA52" stroke-width="4"/><circle cx="-16" cy="47" r="3" fill="#222"/><circle cx="16" cy="47" r="3" fill="#222"/></g>
+        <g transform="translate(460 62)"><rect x="-40" y="78" width="80" height="90" rx="30" fill="#36A2E0"/><circle r="46" cy="40" fill="#EAB08A"/><path d="M-46 36 Q-40 -14 0 -8 Q42 -14 46 36 Q34 8 0 10 Q-34 8 -46 36Z" fill="#2F2A2A"/><circle cx="-15" cy="42" r="12" fill="none" stroke="#1F4E8C" stroke-width="4"/><circle cx="15" cy="42" r="12" fill="none" stroke="#1F4E8C" stroke-width="4"/><circle cx="-15" cy="43" r="3" fill="#222"/><circle cx="15" cy="43" r="3" fill="#222"/></g>
+        <g transform="translate(572 80)"><rect x="-32" y="64" width="64" height="80" rx="26" fill="#4B4B4B"/><circle r="36" cy="30" fill="#E8B48C"/><path d="M-38 34 Q-42 -16 0 -10 Q42 -16 38 34 Q30 4 0 6 Q-30 4 -38 34Z" fill="#6B3E26"/><circle cx="-12" cy="32" r="5" fill="#fff"/><circle cx="12" cy="32" r="5" fill="#fff"/><circle cx="-12" cy="33" r="2.6" fill="#222"/><circle cx="12" cy="33" r="2.6" fill="#222"/></g>
+        <g transform="translate(676 74)"><rect x="-36" y="70" width="72" height="84" rx="28" fill="#F5F5F5"/><circle r="40" cy="34" fill="#B97A55"/><path d="M-44 44 Q-46 -14 0 -10 Q46 -14 44 44 Q34 8 0 8 Q-34 8 -44 44Z" fill="#5A3326"/><circle cx="-13" cy="36" r="5.5" fill="#fff"/><circle cx="13" cy="36" r="5.5" fill="#fff"/><circle cx="-13" cy="37" r="2.8" fill="#222"/><circle cx="13" cy="37" r="2.8" fill="#222"/></g>
+      </g>
+    </symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.5C11.8 6.2 13.3 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ===== sidebar ===== -->
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand">Duolingo Senior<small>Family learning concept</small></div>
+    <button class="nav-btn" type="button" data-go="learn">
+      <span class="nav-ic" style="background:#FFF4D6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E5A800" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6" stroke="#E5A800"/></svg></span><span>Learn</span>
+    </button>
+    <button class="nav-btn" type="button" data-go="lesson">
+      <span class="nav-ic" style="background:#FFE6F5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E070B6" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></span><span>Caring Message</span>
+    </button>
+    <button class="nav-btn" type="button" data-go="family">
+      <span class="nav-ic" style="background:#DDF4FF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1899D6" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2.7 6 6"/></svg></span><span>Family Hall</span>
+    </button>
+    <div class="nav-sep" role="presentation"></div>
+    <button class="nav-btn" type="button" data-go="send">
+      <span class="nav-ic" style="background:#E9F9DA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#46A302" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M12 7v6M9 10h6"/></svg></span><span>Send a Message</span>
+    </button>
+    <div class="senior-toggle">
+      <b>Senior Mode</b>
+      <small>Larger text, slower audio and no time limits.</small>
+      <label class="switch"><input type="checkbox" id="senior" checked><span>On</span></label>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+
+    <!-- ===================== LEARN ===================== -->
+    <section class="view" data-view="learn" aria-label="Learn">
+      <div class="two-col">
+        <div>
+          <div class="unit">
+            <div><small>Section 1, Unit 1</small><b>Family & Daily Life</b><p>Talk about your day with family</p></div>
+            <button class="btn btn-sm guide-btn" type="button" data-toast="Guidebook: 12 key phrases for family chats">Guidebook</button>
+          </div>
+
+          <div class="msg-banner" data-banner>
+            <span class="avatar who" style="background:#FF86D0">V</span>
+            <div><b>Vivian sent you a Caring Message</b><span>A photo from today — turn it into a short lesson.</span></div>
+            <button class="btn btn-pink btn-sm" type="button" data-go="lesson">Open</button>
+          </div>
+
+          <div class="path" aria-label="Lesson path">
+            <div class="node-wrap" style="transform:translateX(-40px)"><button class="node done" type="button" aria-label="Lesson 1: Greetings, completed" data-toast="Completed: Greetings · Review anytime"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></button></div>
+            <div class="node-wrap" style="transform:translateX(-70px)"><button class="node done" type="button" aria-label="Lesson 2: My family, completed" data-toast="Completed: My Family · Review anytime"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+            <div class="node-wrap" style="transform:translateX(-30px); margin-top: 34px">
+              <span class="start-tip">START</span><span class="ring"></span>
+              <button class="node current" type="button" aria-label="Start Caring Message lesson from Vivian" data-go="lesson"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></button>
+              <span class="node-label">From Vivian</span>
+            </div>
+            <div class="node-wrap" style="transform:translateX(20px)"><button class="node locked" type="button" aria-label="Lesson 4: locked" data-toast="Finish Vivian's message to unlock"><svg width="28" height="28" viewBox="0 0 24 24" fill="#AFAFAF" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg></button></div>
+            <div class="node-wrap" style="transform:translateX(50px)"><button class="node locked" type="button" aria-label="Unit review: locked" data-toast="Unit review unlocks after lesson 4"><svg width="28" height="28" viewBox="0 0 24 24" fill="#AFAFAF" aria-hidden="true"><path d="M5 3h14v4a7 7 0 0 1-14 0zM9 17h6v2H9zM7 21h10v-1H7z"/></svg></button></div>
+          </div>
+
+          <div class="unit unit2"><div><small>Section 1, Unit 2</small><b>Travel Together</b><p>Get around on the family trip</p></div><button class="btn btn-sm guide-btn" type="button" data-toast="Unit 2 opens after Unit 1">Guidebook</button></div>
+        </div>
+
+        <div class="rail">
+          <div class="stats" aria-label="Your stats">
+            <span class="flag" title="Learning English"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" fill="#fff"/><g fill="#E0383E"><rect y="0" width="26" height="2.6"/><rect y="5.1" width="26" height="2.6"/><rect y="10.3" width="26" height="2.6"/><rect y="15.4" width="26" height="2.6"/></g><rect width="12" height="10" fill="#2D4E9E"/></svg></span>
+            <span class="stat" style="color:#FF9600"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FF9600" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg><span data-streak>15</span></span>
+            <span class="stat" style="color:var(--blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1CB0F6" aria-hidden="true"><path d="M12 2l8 5v10l-8 5-8-5V7z"/></svg>500</span>
+            <span class="stat" style="color:var(--red)"><svg width="20" height="20" fill="#FF4B4B" aria-hidden="true"><use href="#ic-heart"/></svg>5</span>
+          </div>
+
+          <div class="card">
+            <h3 style="text-align:center">Family Guam Trip Goal</h3>
+            <div class="goal-rings">
+              <div class="goal-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" stroke="#F0F0F0" stroke-width="8" fill="none"/><circle cx="42" cy="42" r="36" stroke="#FFC800" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="113" transform="rotate(-90 42 42)"/></svg><span>day<b>15</b></span></div>
+              <div class="goal-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" stroke="#F0F0F0" stroke-width="8" fill="none"/><circle cx="42" cy="42" r="36" stroke="#FFC800" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="75" transform="rotate(-90 42 42)" data-words-ring/></svg><span>words<b data-words>40/60</b></span></div>
+            </div>
+            <button class="btn btn-green btn-wide" type="button" data-go="lesson">Practice now</button>
+          </div>
+
+          <div class="card">
+            <h3 style="display:flex;justify-content:space-between;align-items:center">Lu Family <button class="card-link" type="button" data-go="family">View hall</button></h3>
+            <div class="mini-board" data-mini-board></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LESSON ===================== -->
+    <section class="view" data-view="lesson" aria-label="Caring Message lesson">
+      <div class="lesson">
+        <div class="lesson-top">
+          <button class="x-btn" type="button" data-go="learn" aria-label="Close lesson"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100"><i data-progress style="width:10%"></i></div>
+          <span class="pace-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>No time limit</span>
+        </div>
+
+        <!-- step 1: read the letter -->
+        <div class="lesson-body" data-step="1">
+          <span class="step-label">Caring Message · from Vivian (granddaughter)</span>
+          <h2>Read Vivian's message</h2>
+          <div class="letter">
+            <div class="photo"><svg width="100%" height="100%" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a girl walking a dog in the park"><use href="#ph-park"/></svg></div>
+            <div>
+              <div class="bubble-from">
+                <span class="avatar" style="background:#FF86D0; width:44px; height:44px">V</span>
+                <div class="bubble">Grandma, I walked the dog in the park today!<small class="zh">奶奶，我今天在公園遛狗了！</small></div>
+              </div>
+              <div class="speak-row">
+                <button class="sound-btn" type="button" data-speak="Grandma, I walked the dog in the park today!" data-rate="0.9"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Listen</button>
+                <button class="sound-btn" type="button" data-speak="Grandma, I walked the dog in the park today!" data-rate="0.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/></svg>Slowly</button>
+              </div>
+              <p class="hint-line" style="margin:14px 0 0">New words: <b>walked</b> 走、遛 · <b>park</b> 公園 · <b>today</b> 今天</p>
+            </div>
+          </div>
+          <div class="footer-bar" style="margin-top:auto"><span class="hint-line">Take your time. Tap Listen as often as you like.</span><button class="btn btn-green" type="button" data-next="2">Continue</button></div>
+        </div>
+
+        <!-- step 2: rebuild the sentence -->
+        <div class="lesson-body" data-step="2" hidden>
+          <span class="step-label">Sentence practice</span>
+          <h2>Put Vivian's words in order</h2>
+          <div class="bubble-from">
+            <span class="avatar" style="background:#FF86D0; width:44px; height:44px">V</span>
+            <div class="bubble zh">我今天在公園遛狗了！<small>Tap the words below to build the sentence.</small></div>
+          </div>
+          <div class="answer-line" data-answer aria-live="polite"></div>
+          <div class="bank" data-bank></div>
+          <div class="footer-bar" data-check-bar style="margin-top:auto">
+            <button class="btn btn-ghost" type="button" data-reset>Reset</button>
+            <button class="btn btn-green" type="button" data-check disabled>Check</button>
+          </div>
+        </div>
+
+        <!-- step 3: reply -->
+        <div class="lesson-body" data-step="3" hidden>
+          <span class="step-label">Reply to Vivian</span>
+          <h2>Choose a reply to send back</h2>
+          <div class="replies" role="radiogroup" aria-label="Reply options" data-replies>
+            <button class="reply" type="button" role="radio" aria-checked="false" data-reply="What a happy dog! I love you.">What a happy dog! I love you.<small class="zh">好開心的狗狗！我愛你。</small></button>
+            <button class="reply" type="button" role="radio" aria-checked="false" data-reply="Good job! Let's walk together next time.">Good job! Let's walk together next time.<small class="zh">做得好！下次我們一起散步。</small></button>
+            <button class="reply" type="button" role="radio" aria-checked="false" data-reply="Was it sunny in the park?">Was it sunny in the park?<small class="zh">公園那天出太陽嗎？</small></button>
+          </div>
+          <div class="speak-row"><button class="sound-btn" type="button" data-record><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-record-label>Say it out loud</span></button></div>
+          <div class="footer-bar" style="margin-top:auto"><span class="hint-line" data-reply-hint>Pick one reply.</span><button class="btn btn-green" type="button" data-send-reply disabled>Send reply</button></div>
+        </div>
+
+        <!-- step 4: done -->
+        <div class="lesson-body" data-step="4" hidden>
+          <div class="done-wrap">
+            <svg width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFC800"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h2>Lesson complete!</h2>
+            <p class="hint-line" style="margin:0">Your reply is on its way to Vivian. She'll see it in Family Hall.</p>
+            <div class="done-stats"><div class="done-stat"><span>TOTAL XP</span><b>+15</b></div><div class="done-stat blue"><span>NEW WORDS</span><b>+3</b></div></div>
+          </div>
+          <div class="footer-bar"><button class="btn btn-ghost" type="button" data-restart>Practice again</button><button class="btn btn-green" type="button" data-go="family">See Family Hall</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAMILY HALL ===================== -->
+    <section class="view" data-view="family" aria-label="Family Hall">
+      <div class="two-col">
+        <div>
+          <div class="cover"><svg width="100%" height="100%" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Illustration of the Lu family"><use href="#cover-family"/></svg>
+            <button class="edit" type="button" aria-label="Edit cover" data-toast="Cover photo: choose from the family album"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
+          </div>
+          <div class="profile">
+            <div><h1>Mary Lu</h1><p class="zh">英文不是很 6 的一家</p><p>Joined January 2025</p><p class="follow">6 family members · 15-day family streak</p></div>
+            <button class="btn btn-ghost btn-sm" type="button" data-open-invite>+ Invite family</button>
+          </div>
+
+          <div class="sec-head"><h2>Album</h2><span class="album-head-right"><span class="hint-line" data-album-count>1 / 3</span><button class="card-link view-all" type="button" data-view-all>View all</button></span></div>
+          <div class="album">
+            <div class="post">
+              <div class="post-head"><span><span class="avatar" data-post-avatar style="width:30px;height:30px;font-size:12px">D</span><span data-post-author>David</span></span><small data-post-date>2025/5/12</small></div>
+              <div class="photo"><svg width="100%" height="100%" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" data-post-photo-label aria-label="Album photo"><use data-post-photo href="#ph-baby"/></svg></div>
+              <div class="caption" data-post-caption></div>
+              <div class="tags" data-post-tags></div>
+              <div class="post-actions">
+                <button class="round" type="button" aria-label="Previous photo" data-prev><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <div class="dots" data-dots></div>
+                <button class="like" type="button" aria-label="Like" aria-pressed="false" data-like><svg width="30" height="30" aria-hidden="true"><use href="#ic-heart" fill="#E5E5E5"/></svg></button>
+                <button class="btn btn-green btn-sm" type="button" data-share>Share</button>
+                <button class="round" type="button" aria-label="Next photo" data-next-post><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <div class="comments">
+              <div class="comment-list" data-comments aria-live="polite"></div>
+              <form class="comment-form" data-comment-form>
+                <label class="zh" for="cmt" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Write a comment</label>
+                <input id="cmt" placeholder="Write something…" autocomplete="off">
+                <button class="btn btn-green btn-sm" type="submit">Comment</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="rail">
+          <div class="card">
+            <h3 style="text-align:center">Family Guam Trip Goal</h3>
+            <div class="goal-rings">
+              <div class="goal-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" stroke="#F0F0F0" stroke-width="8" fill="none"/><circle cx="42" cy="42" r="36" stroke="#FFC800" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="113" transform="rotate(-90 42 42)"/></svg><span>day<b>15</b></span></div>
+              <div class="goal-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" stroke="#F0F0F0" stroke-width="8" fill="none"/><circle cx="42" cy="42" r="36" stroke="#FFC800" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="75" transform="rotate(-90 42 42)" data-words-ring/></svg><span>words<b data-words>40/60</b></span></div>
+            </div>
+            <button class="btn btn-green btn-wide" type="button" data-go="lesson">Practice now</button>
+          </div>
+
+          <div class="card">
+            <h3>Family updates</h3>
+            <div data-feed></div>
+          </div>
+
+          <div class="card members">
+            <h3 style="text-align:center">Family members</h3>
+            <div class="mini-board" data-members></div>
+            <button class="btn btn-ghost btn-wide btn-sm" type="button" data-open-invite style="margin-top:12px">+ Add member</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEND (family side) ===================== -->
+    <section class="view" data-view="send" aria-label="Send a Caring Message">
+      <div class="send">
+        <h1>Send Grandma a Caring Message<small>Family view · your photo becomes her next English lesson</small></h1>
+        <div class="pick-photo">
+          <div class="photo"><svg width="100%" height="100%" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Selected photo"><use data-send-photo href="#ph-park"/></svg></div>
+          <div class="thumbs" role="radiogroup" aria-label="Choose a photo" data-thumbs>
+            <button class="thumb on" type="button" role="radio" aria-checked="true" data-photo="ph-park" aria-label="Walking the dog in the park"><svg width="100%" height="100%" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ph-park"/></svg></button>
+            <button class="thumb" type="button" role="radio" aria-checked="false" data-photo="ph-baby" aria-label="Baby playing with the dog"><svg width="100%" height="100%" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ph-baby"/></svg></button>
+            <button class="thumb" type="button" role="radio" aria-checked="false" data-photo="ph-dinner" aria-label="Family dinner"><svg width="100%" height="100%" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ph-dinner"/></svg></button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="field">
+            <h3>Send to <label class="switch"><input type="checkbox" data-all><span>Select all</span></label></h3>
+            <div class="recips" data-recips></div>
+          </div>
+          <div class="field">
+            <h3>Keywords</h3>
+            <div class="kw"><label for="kw" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Keywords</label><input id="kw" value="walked, dog, park"><button class="btn btn-blue btn-sm" type="button" data-generate style="min-height:48px">Write it</button></div>
+          </div>
+          <div class="field">
+            <h3>Letter preview</h3>
+            <div class="preview" data-preview>Tap “Write it” to turn your photo and keywords into a short, easy English letter.</div>
+          </div>
+          <div class="send-actions"><button class="btn btn-ghost" type="button" data-cancel-send>Cancel</button><button class="btn btn-green" type="button" data-send disabled>Send</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- album: view all -->
+<div class="modal" data-gallery role="dialog" aria-modal="true" aria-labelledby="gal-title">
+  <div class="modal-card gallery-card">
+    <div class="gallery-head"><h3 id="gal-title">Family album</h3><button class="x-btn" type="button" data-close-gallery aria-label="Close album"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p>Tap a photo to open it with its comments.</p>
+    <div class="gallery-grid" data-gallery-grid></div>
+  </div>
+</div>
+
+<!-- invite modal -->
+<div class="modal" data-invite role="dialog" aria-modal="true" aria-labelledby="inv-title">
+  <div class="modal-card">
+    <h3 id="inv-title">Invite your family</h3>
+    <p>Share this link. Family members join with one tap — no setup for Grandma.</p>
+    <div class="invite-link"><label for="inv-url" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Invite link</label><input id="inv-url" value="duolingo-senior.example/join/lu-family" readonly><button class="btn btn-blue btn-sm" type="button" data-copy style="min-height:44px">Copy</button></div>
+    <button class="btn btn-ghost" type="button" data-close-invite>Done</button>
+  </div>
+</div>
+
+<div class="toast" data-toast-box role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peach Aviation 訂票改版 · 精修互動原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./prototype.css">
+  <script src="./prototype.js" defer></script>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<!-- ================= 01 搜尋 ================= -->
+<section class="screen" data-screen="search" aria-label="航班搜尋" hidden>
+  <header class="hd curve">
+    <div class="hello">Hello there..!<br><b>Shuan Lu</b></div>
+  </header>
+  <div class="body lift">
+    <div class="card">
+      <div class="card-title">訂位購票</div>
+      <div class="seg" role="group" aria-label="行程類型" data-trip>
+        <button type="button" data-trip-type="one">單程</button>
+        <button type="button" class="on" data-trip-type="round">來回</button>
+        <button type="button" data-trip-type="multi">多航點</button>
+      </div>
+      <div class="history">
+        <span class="lbl">歷史搜尋紀錄</span>
+        <span data-history style="display:contents"></span>
+        <button class="icon-btn" type="button" aria-label="清除歷史紀錄" data-clear-history><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      </div>
+      <div class="stack">
+        <div class="pair">
+          <div class="field split"><button class="field-hit" type="button" data-open="from" aria-label="選擇出發地"></button><span class="k">出發地</span><button class="loc" type="button" data-use-location>使用現在位置</button><span class="v empty" data-from-v style="margin-right:48px">選擇</span></div>
+          <button class="field" type="button" data-open="to"><span class="k">目的地</span><span class="v empty" data-to-v style="margin-right:48px">選擇</span></button>
+          <button class="swap" type="button" aria-label="交換出發地與目的地" data-swap><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M8 20l-3-3M8 20l3-3M16 20V4M16 4l-3 3M16 4l3 3"/></svg></button>
+        </div>
+        <button class="field" type="button" data-open="date-out"><span class="k">去程日期</span><span class="v empty" data-out-v>選擇</span></button>
+        <button class="field" type="button" data-open="date-ret" data-ret-field><span class="k">回程日期</span><span class="v empty" data-ret-v>選擇</span></button>
+        <button class="field" type="button" data-open="pax"><span class="k">旅客人數</span><span class="v" data-pax-v>成人 1</span></button>
+        <label class="sr" for="promo">折扣代碼</label>
+        <input class="input half" id="promo" placeholder="折扣代碼" autocomplete="off">
+      </div>
+      <button class="btn" type="button" data-search style="margin-top:16px">搜尋</button>
+      <p class="hint" data-search-hint></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 選擇航班 ================= -->
+<section class="screen" data-screen="flights" aria-label="選擇航班" hidden>
+  <header class="hd">
+    <div class="hd-row"><button class="back" type="button" data-go="search" aria-label="返回"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>選擇航班</h1><span class="sp40"></span></div>
+    <div class="route" data-route></div>
+    <div class="dates-line" data-dates-line></div>
+    <div class="datestrip" data-datestrip aria-label="其他日期"></div>
+  </header>
+  <div class="body">
+    <div class="leg-tabs">
+      <div class="seg two" role="tablist" aria-label="去程或回程" data-leg-tabs>
+        <button type="button" role="tab" class="on" data-leg="out">去程<small data-leg-out-st>未選</small></button>
+        <button type="button" role="tab" data-leg="ret">回程<small data-leg-ret-st>未選</small></button>
+      </div>
+    </div>
+    <div class="stack" data-flight-list></div>
+  </div>
+  <div class="bar"><div class="sum"><small>合計（含稅）</small><b data-total-fl>TWD 0</b></div><button class="btn" type="button" data-next-flights disabled>下一步</button></div>
+</section>
+
+<!-- ================= 03 資料填寫 ================= -->
+<section class="screen" data-screen="passenger" aria-label="資料填寫" hidden>
+  <header class="hd curve"><div class="hd-row"><button class="back" type="button" data-go="flights" aria-label="返回"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>資料填寫</h1><span class="sp40"></span></div></header>
+  <div class="body lift">
+    <div class="card">
+      <h2>旅客資訊</h2>
+      <div data-pax-forms></div>
+    </div>
+    <div class="card">
+      <h2>訂位人資訊</h2>
+      <div class="stack">
+        <label class="sr" for="booker">訂位人</label>
+        <select class="input" id="booker" data-booker></select>
+        <label class="sr" for="email">電子郵件</label>
+        <input class="input" id="email" type="email" value="shuan.lu@example.com" placeholder="電子郵件">
+        <div class="phone-in"><label class="sr" for="cc">國碼</label><select class="input cc" id="cc"><option>+886</option><option>+81</option><option>+852</option></select><label class="sr" for="tel">電話</label><input class="input" id="tel" type="tel" value="0912 345 678" placeholder="電話號碼"></div>
+      </div>
+    </div>
+  </div>
+  <div class="bar"><div class="sum"><small data-pax-progress>旅客資料 0 / 1 完成</small><b data-total-px>TWD 0</b></div><button class="btn" type="button" data-next-pax>下一步</button></div>
+</section>
+
+<!-- ================= 04 座位與行李 ================= -->
+<section class="screen" data-screen="seats" aria-label="選擇座位與行李" hidden>
+  <header class="hd">
+    <div class="hd-row"><button class="back" type="button" data-go="passenger" aria-label="返回"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>選擇座位與行李</h1><span class="sp40"></span></div>
+    <div class="route" data-route-seat></div>
+    <div class="pax-pill" data-pax-pill></div>
+  </header>
+  <div class="body" style="padding-top:12px">
+    <div class="seg two" role="tablist" aria-label="去程或回程" data-seat-leg>
+      <button type="button" class="on" data-sleg="out">去程<small data-s-out>未選</small></button>
+      <button type="button" data-sleg="ret">回程<small data-s-ret>未選</small></button>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:8px">選擇座位</h2>
+      <div class="legend"><div><i style="background:#D7A9DA"></i>先行座位<br>TWD 400</div><div><i style="background:#A9C2E8"></i>巧選座位<br>TWD 300</div><div><i style="background:#F3E38A"></i>樂享座位<br>TWD 200</div><div><i style="background:#EDE7EF;border:1px solid #DDD"></i>標準座位<br>TWD 100</div></div>
+      <div class="seatmap" data-seatmap aria-label="座位圖"></div>
+      <p class="seat-note" data-seat-note>點選座位即可選位</p>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:4px">選擇行李 <small class="lbl" data-bag-leg>· 去程</small></h2>
+      <div class="bag-row"><div><b>託運行李</b><small>20kg 以內 · TWD 200 / 件</small></div><div class="stepper"><button type="button" aria-label="減少行李" data-bag="-1">−</button><span data-bag-n>0</span><button type="button" aria-label="增加行李" data-bag="1">+</button></div></div>
+      <div class="bag-row" style="display:block"><label class="lbl" for="special" style="display:block;margin-bottom:6px">特殊行李加購</label><select class="input" id="special" data-special><option value="0">不需要</option><option value="1150">高爾夫球具 · TWD 1,150</option><option value="1960">衝浪用品 · TWD 1,960</option><option value="1300">滑雪用品 · TWD 1,300</option><option value="900">自行車 · TWD 900</option></select></div>
+      <div class="bag-row"><div><b>優先行李</b><small>抵達後優先提領 · TWD 200</small></div><label class="sr" for="prio">優先行李</label><input class="toggle" id="prio" type="checkbox" data-prio></div>
+    </div>
+  </div>
+  <div class="bar"><div class="sum"><small>合計（含稅）</small><b data-total-st>TWD 0</b></div><button class="btn" type="button" data-next-seats>下一步</button></div>
+</section>
+
+<!-- ================= 05 確認訂單 ================= -->
+<section class="screen" data-screen="review" aria-label="確認訂單" hidden>
+  <header class="hd curve"><div class="hd-row"><button class="back" type="button" data-go="seats" aria-label="返回"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>確認訂單</h1><span class="sp40"></span></div></header>
+  <div class="body lift">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">訂位人</h2><button class="edit-link" type="button" data-go="passenger">修改</button></div>
+      <div class="kv" data-review-booker style="margin-top:10px"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px"><b>訂單內容</b><button class="edit-link" type="button" data-go="seats">修改座位與行李</button></div>
+    <div class="stack" data-review-legs></div>
+    <div class="card total"><div><b class="lbl" style="font-size:13px;display:block">總金額（含稅）</b><span style="font-size:12px;color:var(--muted)" data-breakdown></span></div><b data-total-rv>TWD 0</b></div>
+  </div>
+  <div class="bar"><button class="btn" type="button" data-go="payment">確認訂單</button></div>
+</section>
+
+<!-- ================= 06 付款 ================= -->
+<section class="screen" data-screen="payment" aria-label="選擇付款方式" hidden>
+  <header class="hd curve">
+    <div class="hd-row"><button class="back" type="button" data-go="review" aria-label="返回"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>選擇付款方式</h1><span class="sp40"></span></div>
+    <div class="amount"><small>需付款金額</small><b><span>TWD</span><em data-pay-amount style="font-style:normal">0</em></b></div>
+  </header>
+  <div class="body lift">
+    <div class="card">
+      <h2>支付方式</h2>
+      <div data-methods></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:6px">Peach 方案</h2>
+      <div class="bag-row"><div><b>Peach 點數合併付款</b><small>可用點數：1,200 點（1 點 = TWD 1）</small></div><label class="sr" for="points">使用點數</label><input class="toggle" id="points" type="checkbox" data-points></div>
+      <div data-points-box hidden style="padding:8px 0 4px"><label class="lbl" for="pts" style="display:block;margin-bottom:6px">輸入折抵點數</label><div class="row2"><input class="input" id="pts" type="number" min="0" max="1200" step="100" value="500"><button class="btn ghost" type="button" data-pts-all style="width:96px;height:50px;font-size:15px">全部</button></div></div>
+      <div class="bag-row"><div><b>24 小時價位保留</b><small>先保留票價，24 小時內完成付款</small></div><label class="sr" for="hold">24 小時價位保留</label><input class="toggle" id="hold" type="checkbox" data-hold></div>
+      <ul class="notes"><li>行程中有促銷票價之航段時無法使用</li><li>行程中有 72 小時內出發之航段時無法使用</li></ul>
+    </div>
+  </div>
+  <div class="bar"><div class="sum"><small data-pay-note>確認後付款</small><b data-total-pay>TWD 0</b></div><button class="btn" type="button" data-pay>付款</button></div>
+</section>
+
+<!-- ================= 07 完成 ================= -->
+<section class="screen" data-screen="done" aria-label="購票完成" hidden>
+  <header class="hd done-hd">
+    <div class="ck"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <b data-done-title>付款手續已完成</b>
+    <p style="margin:6px 0 0;font-size:13px;opacity:.9" data-done-sub>電子機票已寄到 shuan.lu@example.com</p>
+  </header>
+  <div class="body">
+    <div class="ticket" data-ticket></div>
+  </div>
+  <div class="bar" style="flex-direction:column;align-items:stretch;gap:8px"><button class="btn" type="button" data-download>下載電子機票</button><button class="btn ghost" type="button" data-restart>回到首頁</button></div>
+</section>
+
+<!-- sheets -->
+<div class="scrim" data-scrim></div>
+<div class="sheet" data-sheet role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-head"><b id="sheet-title" data-sheet-title></b><button class="x" type="button" aria-label="關閉" data-close-sheet><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div data-sheet-body></div>
+</div>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+</div>
+</body>
+</html>

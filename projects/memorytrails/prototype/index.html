@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory Trails 互動原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./prototype.css">
+  <script src="./prototype.js" defer></script>
+</head>
+<body>
+<!-- shared map art -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="map-base" viewBox="0 0 350 250">
+      <rect width="350" height="250" fill="#F1E8DA"/>
+      <path d="M0 0 H70 Q60 80 30 130 Q10 170 0 190 Z" fill="#D6E6E4"/>
+      <path d="M205 -10 C190 50 230 90 200 140 C175 185 200 220 190 260" fill="none" stroke="#BFD9D6" stroke-width="22" stroke-linecap="round"/>
+      <g stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none">
+        <path d="M60 40 L340 70"/><path d="M40 120 L340 150"/><path d="M90 200 L340 215"/>
+        <path d="M120 0 L100 250"/><path d="M270 0 L300 250"/><path d="M150 60 L250 190"/>
+      </g>
+      <g fill="#E9DCC8">
+        <rect x="128" y="76" width="40" height="30" rx="4"/><rect x="232" y="84" width="30" height="40" rx="4"/>
+        <rect x="128" y="160" width="46" height="26" rx="4"/><rect x="250" y="166" width="38" height="30" rx="4"/>
+        <rect x="74" y="64" width="30" height="40" rx="4"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="stage" id="stage">
+
+<!-- ============ 01 探索首頁 ============ -->
+<section class="screen" data-screen="explore" aria-label="探索首頁" hidden>
+  <div class="home-head">
+    <span class="eyebrow">MEMORY TRAILS · 馬六甲</span>
+    <h1 class="serif">今天想發現<br>什麼故事？</h1>
+  </div>
+  <div class="body" style="padding-top: 12px">
+    <a class="nfc-chip" href="#story">
+      <span class="nfc-ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 0 0 7M5.5 5.5a9 9 0 0 0 0 13M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></span>
+      <span><b>感應街角的記憶點</b><small>把手機靠近 NFC 牌，解鎖這裡的故事</small></span>
+    </a>
+    <div class="map-card">
+      <svg width="100%" height="100%" aria-hidden="true"><use href="#map-base"/></svg>
+      <svg width="100%" height="100%" viewBox="0 0 350 196" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0" role="img" aria-label="附近的記憶點地圖">
+        <g fill="#8E3B46" stroke="#fff" stroke-width="3">
+          <circle cx="150" cy="70" r="9"/><circle cx="244" cy="86" r="9"/><circle cx="96" cy="104" r="9"/><circle cx="276" cy="160" r="9"/>
+        </g>
+        <circle cx="180" cy="128" r="22" fill="#2E6F73" opacity=".16"/>
+        <circle cx="180" cy="128" r="9" fill="#2E6F73" stroke="#fff" stroke-width="3"/>
+        <g font-size="11" font-weight="700" fill="#2A2320" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif">
+          <text x="162" y="58">荷蘭紅屋</text><text x="256" y="76">雞場街</text><text x="40" y="96">青雲亭</text><text x="196" y="146" fill="#2E6F73">你在這裡</text>
+        </g>
+      </svg>
+      <span class="legend"><i class="dot"></i>附近 4 個記憶點</span>
+    </div>
+    <p class="section-title">今日探索任務 <span>選一個開始</span></p>
+    <div class="activity-grid">
+      <a class="activity" href="#color">
+        <span class="badge" style="background:#F5E3E2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E3B46" stroke-width="2" aria-hidden="true"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="16" r="4"/></svg></span>
+        <span><b>色彩漫步</b><small data-color-progress>已找到 1 / 3</small></span>
+      </a>
+      <a class="activity" href="#detail">
+        <span class="badge" style="background:#DCEDEC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E6F73" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18M3 3l18 18"/></svg></span>
+        <span><b>瓷磚發現</b><small>找出 2 種花磚</small></span>
+      </a>
+      <a class="activity" href="#color">
+        <span class="badge" style="background:#FBEFD5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9781B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>
+        <span><b>隱藏人物</b><small>新任務</small></span>
+      </a>
+      <a class="activity" href="#map">
+        <span class="badge" style="background:#EDE6F3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B4E86" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span>
+        <span><b>記憶地圖</b><small>看看大家的發現</small></span>
+      </a>
+    </div>
+  </div>
+  <nav class="nav" aria-label="主選單">
+    <a class="on" href="#explore"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>探索</a>
+    <a href="#color"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg>任務</a>
+    <a href="#detail"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>收藏</a>
+    <a href="#map"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/></svg>記憶地圖</a>
+  </nav>
+</section>
+
+<!-- ============ 02 NFC 故事 ============ -->
+<section class="screen" data-screen="story" aria-label="NFC 故事" hidden>
+  <div class="topbar">
+    <a class="icon-btn" href="#explore" aria-label="回到探索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A2320" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <h1>記憶點故事</h1>
+    <button class="icon-btn" type="button" aria-label="唸給我聽"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A2320" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <div class="body">
+    <span class="nfc-banner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>感應成功・已解鎖 1 則故事</span>
+    <article class="story-card">
+      <div class="facade" aria-hidden="true">
+        <svg width="100%" height="100%" viewBox="0 0 350 168" preserveAspectRatio="xMidYMid slice">
+          <rect width="350" height="168" fill="#F6E7D8"/>
+          <rect x="20" y="30" width="100" height="138" fill="#B9D7CF"/><rect x="125" y="20" width="100" height="148" fill="#EFB7BE"/><rect x="230" y="34" width="100" height="134" fill="#F3D37E"/>
+          <g fill="#8E3B46"><path d="M16 30 L70 12 L124 30Z"/><path d="M121 20 L175 2 L229 20Z"/><path d="M226 34 L280 16 L334 34Z"/></g>
+          <g fill="#FFFFFF" opacity=".85"><rect x="38" y="52" width="22" height="30" rx="11"/><rect x="80" y="52" width="22" height="30" rx="11"/><rect x="143" y="44" width="22" height="30" rx="11"/><rect x="185" y="44" width="22" height="30" rx="11"/><rect x="248" y="56" width="22" height="30" rx="11"/><rect x="290" y="56" width="22" height="30" rx="11"/></g>
+          <g fill="#6F2B35"><rect x="55" y="108" width="30" height="60" rx="3"/><rect x="160" y="104" width="30" height="64" rx="3"/><rect x="265" y="108" width="30" height="60" rx="3"/></g>
+          <g fill="#2E6F73"><rect x="20" y="158" width="310" height="10"/></g>
+        </svg>
+      </div>
+      <div class="story-text">
+        <span class="place">雞場街一帶 · 娘惹店屋</span>
+        <h2 class="serif">一排顏色會說話的老屋</h2>
+        <p>這些店屋融合了中式、荷蘭與馬來的建築風格。</p>
+        <p>仔細看牆面的顏色，還有門口的花磚。</p>
+      </div>
+    </article>
+    <div class="mini-missions">
+      <a class="mini" href="#color"><span class="check" data-mini-color></span>找出 3 種牆面顏色<span class="arrow">›</span></a>
+      <a class="mini" href="#detail"><span class="check"></span>找到門口的花磚<span class="arrow">›</span></a>
+    </div>
+  </div>
+  <div class="footer"><a class="cta" href="#color">開始任務</a></div>
+</section>
+
+<!-- ============ 03 色彩漫步 ============ -->
+<section class="screen" data-screen="color" aria-label="色彩漫步" hidden>
+  <div class="topbar">
+    <a class="icon-btn" href="#story" aria-label="返回"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A2320" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <h1>色彩漫步</h1>
+    <span class="spacer-46"></span>
+  </div>
+  <div class="body">
+    <div class="mission-head">
+      <h2 class="serif">在這條街找出 3 種顏色</h2>
+      <p>看到相同的顏色，就點一下它。</p>
+    </div>
+    <div>
+      <div class="progress-label"><span>任務進度</span><span>已找到 <span data-found>1</span> / 3</span></div>
+      <div class="progress" style="margin-top:8px"><i data-bar style="width:33%"></i></div>
+    </div>
+    <div class="swatches" data-swatches></div>
+    <div class="hint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A9781B" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>小提示：娘惹店屋常用粉嫩的薄荷綠和粉紅色，抬頭看看二樓的窗框。</span></div>
+    <div class="done-note" data-done-note><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>完成了！你的色票已存進收藏。</div>
+  </div>
+  <div class="footer row">
+    <button class="cta ghost" type="button" data-snap style="flex:1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>拍下顏色</button>
+    <a class="cta" href="#detail" style="flex:1">下一個任務</a>
+  </div>
+</section>
+
+<!-- ============ 04 發現細節 ============ -->
+<section class="screen" data-screen="detail" aria-label="發現細節" hidden>
+  <div class="topbar">
+    <a class="icon-btn" href="#color" aria-label="返回"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A2320" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <h1>瓷磚發現</h1>
+    <span class="spacer-46"></span>
+  </div>
+  <div class="body">
+    <span class="found-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>發現細節！</span>
+    <div class="tile-art" role="img" aria-label="娘惹花磚圖案"></div>
+    <div class="detail-text">
+      <h2 class="serif">娘惹花磚</h2>
+      <p>常見於店屋門廊，圖案多是花卉與幾何，顏色鮮豔。</p>
+    </div>
+    <div class="meta-row"><span>地點：雞場街一帶</span><span>類型：建築細節</span></div>
+    <div class="caption">
+      <label for="cap">寫下你的發現</label>
+      <textarea id="cap" placeholder="這塊花磚讓你想到什麼？">門口的花磚，跟外婆家的好像。</textarea>
+    </div>
+  </div>
+  <div class="footer row">
+    <button class="cta ghost" type="button" data-save aria-pressed="false" style="flex:1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-save-label>加入收藏</span></button>
+    <a class="cta" href="#map" data-share style="flex:1.3">分享到記憶地圖</a>
+  </div>
+</section>
+
+<!-- ============ 05 共同記憶地圖 ============ -->
+<section class="screen" data-screen="map" aria-label="共同記憶地圖" hidden>
+  <div class="toast" data-toast hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>你的發現已加入記憶地圖</div>
+  <div class="home-head" style="padding-top:22px">
+    <span class="eyebrow">共同記憶地圖</span>
+    <h1 class="serif" style="font-size:26px">大家眼中的馬六甲</h1>
+  </div>
+  <div class="body" style="padding-top:12px; gap:12px">
+    <div class="filters" role="group" aria-label="篩選" data-filters>
+      <button type="button" class="on" aria-pressed="true">全部</button>
+      <button type="button" aria-pressed="false">顏色</button>
+      <button type="button" aria-pressed="false">花磚</button>
+      <button type="button" aria-pressed="false">人物</button>
+    </div>
+    <div class="map-big">
+      <svg width="100%" height="100%" aria-hidden="true"><use href="#map-base"/></svg>
+      <svg width="100%" height="100%" viewBox="0 0 350 250" style="position:absolute;inset:0" role="img" aria-label="記憶足跡地圖">
+        <g fill="none" stroke-width="4" stroke-linecap="round" opacity=".85">
+          <path d="M60 60 C110 40 140 100 190 90 S270 60 310 100" stroke="#8E3B46"/>
+          <path d="M40 160 C100 130 150 190 210 160 S290 150 320 190" stroke="#2E6F73"/>
+          <path d="M120 220 C150 180 200 210 240 130" stroke="#D9A23A"/>
+        </g>
+        <g stroke="#fff" stroke-width="3">
+          <circle cx="60" cy="60" r="7" fill="#8E3B46"/><circle cx="190" cy="90" r="7" fill="#8E3B46"/><circle cx="310" cy="100" r="7" fill="#8E3B46"/>
+          <circle cx="40" cy="160" r="7" fill="#2E6F73"/><circle cx="210" cy="160" r="7" fill="#2E6F73"/><circle cx="320" cy="190" r="7" fill="#2E6F73"/>
+          <circle cx="120" cy="220" r="7" fill="#D9A23A"/><circle cx="240" cy="130" r="7" fill="#D9A23A"/>
+        </g>
+        <g data-my-pin opacity="0"><circle cx="262" cy="74" r="16" fill="#2E6F73" opacity=".2"/><circle cx="262" cy="74" r="8" fill="#2E6F73" stroke="#fff" stroke-width="3"/></g>
+      </svg>
+    </div>
+    <div class="memory">
+      <span class="avatar" style="background:#8E3B46">M</span>
+      <div><b>Mei</b><small>2 小時前 · 雞場街</small><p>二樓窗框的薄荷綠，在傍晚特別好看。</p></div>
+    </div>
+    <div class="journey">
+      <h3>我的今日足跡</h3>
+      <div class="step"><i></i>感應記憶點：娘惹店屋<small>10:12</small></div>
+      <div class="step"><i></i>完成色彩漫步<small>10:31</small></div>
+      <div class="step" data-new-step><i></i>發現娘惹花磚<small>10:45</small></div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="主選單">
+    <a href="#explore"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>探索</a>
+    <a href="#color"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg>任務</a>
+    <a href="#detail"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>收藏</a>
+    <a class="on" href="#map"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/></svg>記憶地圖</a>
+  </nav>
+</section>
+
+</div>
+</body>
+</html>

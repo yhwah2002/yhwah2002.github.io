@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>北美館導覽 Museum Guide · 互動原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./prototype.css">
+  <script src="./prototype.js" defer></script>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<!-- ============ 01 開始旅程 ============ -->
+<section class="screen welcome" data-screen="welcome" aria-label="開始旅程" hidden>
+  <div class="wall" data-wall aria-hidden="true"></div>
+  <div class="welcome-veil"></div>
+  <div class="welcome-copy">
+    <span class="ticket-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>已掃描門票 QR Code</span>
+    <h1 class="display">Taipei<br>Fine Arts<br>Museum</h1>
+    <p class="welcome-zh serif">臺北市立美術館</p>
+  </div>
+  <div class="welcome-bottom">
+    <p class="display italic">Start your Journey</p>
+    <span class="welcome-line" aria-hidden="true"></span>
+    <a class="btn-light" href="#home">開始參觀 Start</a>
+  </div>
+</section>
+
+<!-- ============ 02 首頁 / 當期展覽 ============ -->
+<section class="screen" data-screen="home" aria-label="當期展覽" hidden>
+  <header class="appbar">
+    <a class="icon-btn" href="#welcome" aria-label="回到開始畫面"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></a>
+    <span class="appbar-title">TFAM GUIDE</span>
+    <a class="icon-btn" href="#map" aria-label="館內地圖"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></a>
+  </header>
+  <div class="scroll">
+    <div class="home-hero">
+      <p class="display">Welcome to the<br><em>Fine Art World</em></p>
+      <p class="muted">今天館內共有 5 檔展覽。人數為即時估計，會每分鐘更新。</p>
+    </div>
+    <div class="section-row">
+      <h2 class="serif">當期展覽 <span class="display small">Current Exhibitions</span></h2>
+    </div>
+    <div class="chips" role="group" aria-label="排序方式">
+      <button type="button" class="chip is-on" data-sort="default" aria-pressed="true">全部展覽</button>
+      <button type="button" class="chip" data-sort="quiet" aria-pressed="false">人少優先</button>
+    </div>
+    <div class="ex-list" data-ex-list></div>
+    <p class="fine">展覽內容為原型示意，非北美館實際展覽。</p>
+  </div>
+</section>
+
+<!-- ============ 館內地圖 ============ -->
+<section class="screen" data-screen="map" aria-label="館內地圖" hidden>
+  <header class="appbar">
+    <a class="icon-btn" href="#home" aria-label="返回展覽列表"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="appbar-title">館內地圖</span>
+    <span class="icon-spacer"></span>
+  </header>
+  <div class="scroll">
+    <div class="floor-tabs" role="tablist" aria-label="樓層" data-floor-tabs></div>
+    <div class="floor-card">
+      <div class="floor-plan" data-floor-plan></div>
+      <div class="legend"><span><i class="dot low"></i>人少</span><span><i class="dot mid"></i>適中</span><span><i class="dot high"></i>人多</span><span><i class="you"></i>你在這裡</span></div>
+    </div>
+    <p class="muted small-gap">點選展廳即可查看展覽與路線。</p>
+    <div class="floor-list" data-floor-list></div>
+  </div>
+</section>
+
+<!-- ============ 03 展覽頁 ============ -->
+<section class="screen" data-screen="exhibition" aria-label="展覽介紹" hidden>
+  <div class="scroll no-pad">
+    <div class="ex-banner" data-ex-banner>
+      <a class="icon-btn on-art" href="#home" aria-label="返回展覽列表"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    </div>
+    <div class="pad">
+      <p class="eyebrow" data-ex-place></p>
+      <h1 class="serif ex-title" data-ex-title></h1>
+      <p class="display italic ex-en" data-ex-en></p>
+      <p class="ex-artist" data-ex-artist></p>
+      <div class="stat-row">
+        <div><span>即時人數</span><b data-ex-crowd></b></div>
+        <div><span>展期</span><b data-ex-dates></b></div>
+        <div><span>作品導覽</span><b data-ex-progress></b></div>
+      </div>
+      <p class="body-text" data-ex-intro></p>
+      <div class="route">
+        <div class="route-head"><b>怎麼走</b><a class="text-link" href="#map">開啟地圖</a></div>
+        <p data-ex-route></p>
+      </div>
+      <h3 class="block-title">本展導覽作品</h3>
+      <div class="work-list" data-work-list></div>
+    </div>
+  </div>
+  <div class="dock">
+    <a class="btn-dark" href="#scan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg><span data-scan-label>掃描作品 QR Code</span></a>
+  </div>
+</section>
+
+<!-- ============ 04 掃描 ============ -->
+<section class="screen scan" data-screen="scan" aria-label="掃描作品" hidden>
+  <header class="appbar dark">
+    <a class="icon-btn ghost" href="#exhibition" aria-label="返回展覽"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="appbar-title" data-scan-title>掃描作品</span>
+    <span class="icon-spacer"></span>
+  </header>
+  <div class="viewfinder">
+    <div class="vf-frame" data-vf>
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <div class="qr" data-qr aria-hidden="true"></div>
+      <span class="laser" aria-hidden="true"></span>
+      <div class="vf-ok" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    </div>
+    <p class="vf-hint" data-vf-hint>對準作品旁牆上的 QR Code</p>
+    <p class="vf-sub" data-vf-sub></p>
+  </div>
+  <div class="dock dark">
+    <button type="button" class="btn-light wide" data-scan-go>模擬掃描</button>
+    <p class="vf-note">原型以按鈕模擬相機掃描</p>
+  </div>
+</section>
+
+<!-- ============ 05 作品頁 ============ -->
+<section class="screen" data-screen="artwork" aria-label="作品介紹" hidden>
+  <header class="appbar">
+    <a class="icon-btn" href="#exhibition" aria-label="返回展覽"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="appbar-title" data-aw-count></span>
+    <button type="button" class="icon-btn" data-open-list aria-label="作品清單"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+  </header>
+  <div class="scroll" data-aw-scroll>
+    <figure class="aw-figure"><div class="aw-art" data-aw-art></div><figcaption data-aw-caption></figcaption></figure>
+    <h1 class="serif aw-title" data-aw-title></h1>
+    <p class="body-text" data-aw-intro></p>
+    <h3 class="block-title">創作歷程</h3>
+    <ol class="process" data-aw-process></ol>
+    <div class="feel">
+      <label for="feel-input"><b>聊聊你對作品的感受吧</b><span>會收進你的參觀小書，只有你看得到</span></label>
+      <div class="mood" role="group" aria-label="一個詞形容感受" data-mood></div>
+      <textarea id="feel-input" rows="3" maxlength="140" placeholder="例如：讓我想起外婆家的廚房…" data-feel></textarea>
+      <div class="feel-foot"><span data-feel-count>0 / 140</span><button type="button" class="btn-dark small" data-feel-save>收進小書</button></div>
+      <p class="saved-note" data-feel-saved hidden>✓ 已收進你的參觀小書</p>
+    </div>
+  </div>
+  <div class="dock">
+    <div class="dots" data-aw-dots aria-hidden="true"></div>
+    <a class="btn-dark" href="#scan" data-aw-next>掃描下一件</a>
+  </div>
+  <div class="sheet-backdrop" data-sheet hidden>
+    <div class="sheet" role="dialog" aria-label="作品清單">
+      <div class="sheet-head"><b>本展導覽作品</b><button type="button" class="icon-btn" data-close-list aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="work-list" data-sheet-list></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 看完一個展 ============ -->
+<section class="screen dark-screen" data-screen="finish" aria-label="看完展覽" hidden>
+  <header class="appbar dark">
+    <a class="icon-btn ghost" href="#exhibition" aria-label="返回展覽"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="appbar-title">展覽完成</span>
+    <span class="icon-spacer"></span>
+  </header>
+  <div class="scroll">
+    <p class="eyebrow light" data-fin-eyebrow></p>
+    <h1 class="serif fin-title" data-fin-title></h1>
+    <div class="quote">
+      <span class="label">藝術家的話</span>
+      <p class="serif" data-fin-quote></p>
+      <span class="by" data-fin-by></span>
+    </div>
+    <h3 class="block-title light">相關藝術家推薦</h3>
+    <div class="related" data-related></div>
+    <h3 class="block-title light">接下來，可以看看</h3>
+    <a class="next-card" data-next href="#exhibition"></a>
+  </div>
+  <div class="dock dark two">
+    <a class="btn-outline-light" href="#home">返回展覽列表</a>
+    <a class="btn-light" href="#thanks">離開北美館</a>
+  </div>
+</section>
+
+<!-- ============ 07 感謝參與 / 電子小書 ============ -->
+<section class="screen" data-screen="thanks" aria-label="感謝參與" hidden>
+  <header class="appbar">
+    <a class="icon-btn" href="#home" aria-label="回到展覽列表"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></a>
+    <span class="appbar-title">TFAM GUIDE</span>
+    <span class="icon-spacer"></span>
+  </header>
+  <div class="scroll">
+    <p class="display thanks-title">Thank you<br>for joining</p>
+    <p class="serif thanks-zh">感謝參與</p>
+    <div class="booklet" data-booklet></div>
+    <div class="mail" data-mail>
+      <label for="mail-input">留下電子郵件，我們會在你離開後寄出這本參觀小書，把藝術帶回家。</label>
+      <div class="mail-row">
+        <input id="mail-input" type="email" placeholder="email address" autocomplete="email" data-mail-input>
+        <button type="button" class="btn-dark small" data-mail-go>完成</button>
+      </div>
+      <p class="err" data-mail-err hidden>請輸入有效的電子郵件</p>
+    </div>
+    <div class="mail-done" data-mail-done hidden>
+      <span class="ok-ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div><b>小書製作中</b><p data-mail-msg></p></div>
+      <button type="button" class="text-link" data-mail-edit>修改</button>
+    </div>
+    <h3 class="block-title">預告展覽 <span class="display small">Coming Soon</span></h3>
+    <div class="upcoming" data-upcoming></div>
+  </div>
+</section>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+</div>
+</body>
+</html>
