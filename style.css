@@ -2199,3 +2199,90 @@ button:focus-visible {
 @media (max-width: 900px) {
   .profile-photo.hero-portrait { max-width: 340px; margin-inline: auto; }
 }
+
+/* =====================================
+   CAREER OVERVIEW — PHONE LAYOUT
+   On narrow screens the wide diagram becomes a vertical timeline,
+   grouped by the same three stages, so nothing needs side-scrolling.
+===================================== */
+@media (max-width: 1199px) {
+  .career-overview .journey-scroll { overflow: visible; padding: 4px 0 8px; }
+
+  .career-overview .journey-track {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    max-width: 560px;
+    padding-left: 30px;
+    position: relative;
+  }
+
+  /* the vertical line */
+  .career-overview .journey-track::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 34px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+
+  .career-overview .journey-svg { display: none; }
+
+  /* stage labels, oldest stage first */
+  .career-overview .journey-category {
+    position: relative;
+    z-index: 1;
+    top: auto;
+    margin: 10px 0 -8px -30px;
+    padding: 4px 10px;
+    align-self: flex-start;
+    border-radius: 999px;
+    background: #e9eeff;
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .career-overview .category-3 { order: 0; margin-top: 0; }
+  .career-overview .point-1 { order: 1; }
+  .career-overview .point-2 { order: 2; }
+  .career-overview .category-2 { order: 3; }
+  .career-overview .point-3 { order: 4; }
+  .career-overview .point-4 { order: 5; }
+  .career-overview .point-5 { order: 6; }
+  .career-overview .category-1 { order: 7; }
+  .career-overview .point-6 { order: 8; }
+  .career-overview .point-7 { order: 9; }
+
+  .career-overview .journey-point {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+  }
+
+  .career-overview .journey-dot {
+    left: -22px;
+    top: 10px;
+    transform: translate(-50%, -50%);
+  }
+
+  .career-overview .journey-point .journey-point-content,
+  .career-overview .point-7 .journey-point-content {
+    position: static;
+    width: auto;
+    max-width: none;
+    text-align: left;
+  }
+
+  .career-overview .journey-point-content h3 { font-size: 17px; }
+  .career-overview .journey-point-content p { font-size: 14px; margin-bottom: 2px; }
+  .career-overview .journey-year,
+  .career-overview .journey-highlight { font-size: 13px; }
+}
