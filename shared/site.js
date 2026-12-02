@@ -174,6 +174,53 @@
     if (cue && exp) cue.addEventListener("click", () => exp.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }));
   }
 
+
+  /* ---------- 5b. Homepage: soft section snap ----------
+     Scrolling is free. Only when you stop scrolling near the END of a section
+     (the next section's heading is already in the top ~40% of the screen) does
+     the page glide the rest of the way. Scrolling up works the same way in reverse. */
+  if (isHome && !reduceMotion) {
+    const snapEls = ["#about", "#experience", ".career-overview", ".experience-heading", "#projects", "#contact"]
+      .map((q) => document.querySelector(q)).filter(Boolean);
+    let timer = 0, lastY = window.scrollY, dir = 1, touching = false, snapping = false;
+    const headerOffset = () => {
+      const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gh-header-h")) || 72;
+      return v + 18;
+    };
+    const tops = () => snapEls.map((el) => Math.round(el.getBoundingClientRect().top + window.scrollY - headerOffset()))
+      .filter((t) => t > 0).sort((a, b) => a - b);
+    function settle() {
+      if (touching) return;
+      if (snapping) { snapping = false; return; }
+      const y = window.scrollY, vh = window.innerHeight, zone = vh * 0.4;
+      const maxY = document.documentElement.scrollHeight - vh;
+      if (y <= 2 || y >= maxY - 2) return;
+      const list = tops();
+      let target = null;
+      if (dir > 0) {
+        const next = list.find((t) => t > y + 2);
+        if (next !== undefined && next - y < zone) target = next;
+      } else {
+        const prev = [...list].reverse().find((t) => t < y - 2);
+        if (prev !== undefined && y - prev < zone) target = prev;
+      }
+      if (target === null) return;
+      snapping = true;
+      window.scrollTo({ top: Math.min(target, maxY), behavior: "smooth" });
+    }
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 1) dir = y > lastY ? 1 : -1;
+      lastY = y;
+      clearTimeout(timer);
+      timer = setTimeout(settle, 180);
+    }, { passive: true });
+    window.addEventListener("touchstart", () => { touching = true; snapping = false; }, { passive: true });
+    window.addEventListener("touchend", () => { touching = false; clearTimeout(timer); timer = setTimeout(settle, 180); }, { passive: true });
+    window.addEventListener("wheel", () => { snapping = false; }, { passive: true });
+    document.addEventListener("click", (e) => { if (e.target.closest("a[href^='#'], .gh-dots button, .gh-cue")) snapping = true; });
+  }
+
   /* ---------- 6. Scale wide desktop mock-ups to fit small screens ---------- */
   const monitors = [...document.querySelectorAll(".desktop-monitor")];
   function fitMonitors() {

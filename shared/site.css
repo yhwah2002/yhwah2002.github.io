@@ -246,13 +246,8 @@ html.gh-js .gh-reveal.is-in { opacity: 1; transform: none; }
 /* =====================================================
    5. HOMEPAGE — section snapping, dot navigation, scroll cue
    ===================================================== */
-html.gh-home { scroll-snap-type: y proximity; }
-html.gh-home #about,
-html.gh-home #experience,
-html.gh-home .career-overview,
-html.gh-home .experience-heading,
-html.gh-home #projects,
-html.gh-home #contact { scroll-snap-align: start; }
+/* Section snapping is done softly in site.js (only near the end of a section),
+   not with CSS scroll-snap, so ordinary scrolling never feels held back. */
 
 .gh-dots {
   position: fixed; right: 14px; top: 50%; z-index: 900;
@@ -302,7 +297,6 @@ html.gh-home #contact { scroll-snap-align: start; }
    ===================================================== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  html.gh-home { scroll-snap-type: none; }
   html.gh-js .gh-reveal { opacity: 1; transform: none; transition: none; }
   .gh-cue i { animation: none; }
   .gh-header, .gh-top, .gh-case-nav a, .gh-back { transition: none; }
